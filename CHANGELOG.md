@@ -2,6 +2,11 @@
 
 All notable changes to this project. Versions follow [Semantic Versioning](https://semver.org); the version is the same in every manifest and skill (`node scripts/set-version.mjs X.Y.Z`).
 
+## 0.7.2
+
+- MCP entries in `plugin/mcp.json` and `plugin/gemini-extension.json` are plain remote servers (URL only): the Claude directory refuses another tool's MCP list that carries OAuth settings. ChatGPT and Gemini CLI discover OAuth from the server's metadata.
+- The icon moved to `plugin/.claude-plugin/icon.png`, where the Claude directory looks for it.
+
 ## 0.7.1
 
 - The plugin moved to `plugin/`, so the Claude directory scans only what clients install; tooling stays at the repository root. Install commands are unchanged.

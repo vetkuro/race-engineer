@@ -3,19 +3,7 @@
   "mcpServers": {
     "vetkuro": {
       "type": "streamable-http",
-      "url": "https://mcp.vetkuro.com/mcp",
-      "extensions": {
-        "com.openai": {
-          "auth": {
-            "type": "oauth",
-            "authorizationUrl": "https://mcp.vetkuro.com/oauth/authorize",
-            "tokenUrl": "https://mcp.vetkuro.com/oauth/token",
-            "registrationUrl": "https://mcp.vetkuro.com/oauth/register",
-            "client": { "mode": "dcr" },
-            "baseScopes": ["read"]
-          }
-        }
-      }
+      "url": "https://mcp.vetkuro.com/mcp"
     }
   }
 }

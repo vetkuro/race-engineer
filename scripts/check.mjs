@@ -50,6 +50,16 @@ if (url !== 'https://mcp.vetkuro.com/mcp') fail(`.mcp.json: unexpected url ${url
 if (mcpClaude.mcpServers?.vetkuro?.type !== 'http') fail('.mcp.json: type must be "http"');
 if (mcpPortable.mcpServers?.vetkuro?.url !== url) fail('mcp.json: url differs from .mcp.json');
 if (mcpPortable.mcpServers?.vetkuro?.type !== 'streamable-http') fail('mcp.json: type must be "streamable-http"');
+// The Claude directory refuses another tool's MCP list unless each entry is a plain remote server:
+// an https url, no oauth, no ${...}. OAuth is discovered from the server's metadata anyway.
+for (const [file, servers] of [
+  ['mcp.json', mcpPortable.mcpServers],
+  ['gemini-extension.json', gemini.mcpServers],
+]) {
+  const text = JSON.stringify(servers ?? {});
+  if (/oauth|"auth"|\$\{/i.test(text))
+    fail(`plugin/${file}: no auth/oauth or \${...} in MCP entries (the Claude directory refuses them)`);
+}
 if (gemini.mcpServers?.vetkuro?.httpUrl !== url) fail('gemini-extension.json: httpUrl differs from .mcp.json');
 
 // Skills
