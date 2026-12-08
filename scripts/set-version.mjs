@@ -13,15 +13,15 @@ if (!/^\d+\.\d+\.\d+$/.test(version ?? '')) {
 const root = new URL('..', import.meta.url).pathname;
 
 for (const file of ['.claude-plugin/plugin.json', 'plugin.json', 'gemini-extension.json']) {
-  const p = join(root, file);
+  const p = join(root, 'plugin', file);
   // Replace the top-level "version" in place, so the file keeps its formatting.
   const text = readFileSync(p, 'utf8');
   const next = text.replace(/^(  "version":\s*)"[^"]*"/m, `$1"${version}"`);
   if (next === text && JSON.parse(text).version !== version) throw new Error(`${file}: no top-level "version"`);
   writeFileSync(p, next);
 }
-for (const dir of readdirSync(join(root, 'skills'))) {
-  const p = join(root, 'skills', dir, 'SKILL.md');
+for (const dir of readdirSync(join(root, 'plugin', 'skills'))) {
+  const p = join(root, 'plugin', 'skills', dir, 'SKILL.md');
   writeFileSync(p, readFileSync(p, 'utf8').replace(/^(\s+version:\s*)"?[^"\n]+"?$/m, `$1"${version}"`));
 }
 console.log(`version set to ${version}`);

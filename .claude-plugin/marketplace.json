@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "vetkuro-race-engineer",
-      "source": "./",
+      "source": "./plugin",
       "description": "Race engineer and driving coach for track-day telemetry, with the Vetkuro connector.",
       "category": "productivity",
       "keywords": ["motorsport", "telemetry", "track day", "driver coaching"]

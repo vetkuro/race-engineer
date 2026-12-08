@@ -22,14 +22,14 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
 
       - name: Is this version released?
         id: version
         run: |
-          version=$(node -p "require('./.claude-plugin/plugin.json').version")
+          version=$(node -p "require('./plugin/.claude-plugin/plugin.json').version")
           echo "version=$version" >> "$GITHUB_OUTPUT"
           if git rev-parse -q --verify "refs/tags/v$version" >/dev/null; then
             echo "v$version already released."

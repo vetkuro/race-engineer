@@ -14,9 +14,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
       - run: npx -y prettier@3.10.2 --check .
 
   plugin:
@@ -24,9 +24,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
 
       - name: Versions, frontmatter, files
         run: node scripts/check.mjs
@@ -34,7 +34,7 @@ jobs:
       - name: Claude plugin validation (directory rules)
         run: |
           npm install -g @anthropic-ai/claude-code
-          claude plugin validate . --profile directory
+          claude plugin validate plugin --profile directory
 
       - name: Build the release files
         run: sh scripts/build.sh
@@ -50,14 +50,14 @@ jobs:
       - name: Skill changes come with a new version
         run: |
           base=${{ github.event.pull_request.base.sha }}
-          if git diff --quiet "$base" HEAD -- skills .mcp.json mcp.json; then
+          if git diff --quiet "$base" HEAD -- plugin; then
             echo "No skill or connector changes."
             exit 0
           fi
-          old=$(git show "$base:.claude-plugin/plugin.json" | node -p "JSON.parse(require('fs').readFileSync(0)).version")
-          new=$(node -p "require('./.claude-plugin/plugin.json').version")
+          old=$( (git show "$base:plugin/.claude-plugin/plugin.json" 2>/dev/null || git show "$base:.claude-plugin/plugin.json") | node -p "JSON.parse(require('fs').readFileSync(0)).version")
+          new=$(node -p "require('./plugin/.claude-plugin/plugin.json').version")
           if [ "$old" = "$new" ]; then
-            echo "::warning::Skills or the connector changed but the version is still $new. Installed copies only update when it changes: run node scripts/set-version.mjs X.Y.Z and add a CHANGELOG entry before release."
+            echo "::warning::The plugin changed but the version is still $new. Installed copies only update when it changes: run node scripts/set-version.mjs X.Y.Z and add a CHANGELOG entry before release."
           else
             echo "Version $old -> $new"
           fi

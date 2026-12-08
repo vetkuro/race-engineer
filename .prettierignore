@@ -1,5 +1,5 @@
 # Skill files are read by models: table padding and rewrapping would only add tokens.
-skills/**/*.md
+plugin/skills/**/*.md
 LICENSE
 NOTICE
 dist/
