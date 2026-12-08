@@ -31,12 +31,17 @@ const version = claude.version;
 if (!/^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$/.test(name ?? '')) fail(`plugin name "${name}" is not kebab-case`);
 if (!/^\d+\.\d+\.\d+$/.test(version ?? '')) fail(`version "${version}" is not semver`);
 
-for (const [file, m] of [['plugin.json', portable], ['gemini-extension.json', gemini]]) {
+for (const [file, m] of [
+  ['plugin.json', portable],
+  ['gemini-extension.json', gemini],
+]) {
   if (m.name !== name) fail(`${file}: name "${m.name}" != "${name}"`);
   if (m.version !== version) fail(`${file}: version "${m.version}" != "${version}"`);
 }
-if (portable.$schema !== 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json') fail('plugin.json: wrong $schema');
-if (!market.plugins?.some((p) => p.name === name && p.source === './')) fail(`marketplace.json: no entry for ${name} with source "./"`);
+if (portable.$schema !== 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json')
+  fail('plugin.json: wrong $schema');
+if (!market.plugins?.some((p) => p.name === name && p.source === './'))
+  fail(`marketplace.json: no entry for ${name} with source "./"`);
 
 // One MCP server, the same URL everywhere
 const url = mcpClaude.mcpServers?.vetkuro?.url;
@@ -63,14 +68,19 @@ for (const dir of readdirSync(skillsDir)) {
   const head = fm[1];
   const skillName = head.match(/^name:\s*(.+)$/m)?.[1].trim();
   if (skillName !== dir) fail(`skills/${dir}/SKILL.md: name "${skillName}" != folder name`);
-  const desc = head.match(/^description:\s*>?\s*\n?([\s\S]*?)(?=^\w[\w-]*:|$(?![\s\S]))/m)?.[1].replace(/\s+/g, ' ').trim() ?? '';
+  const desc =
+    head
+      .match(/^description:\s*>?\s*\n?([\s\S]*?)(?=^\w[\w-]*:|$(?![\s\S]))/m)?.[1]
+      .replace(/\s+/g, ' ')
+      .trim() ?? '';
   if (!desc) fail(`skills/${dir}/SKILL.md: empty description`);
   if (desc.length > 1024) fail(`skills/${dir}/SKILL.md: description is ${desc.length} characters (max 1024)`);
   if (/<[a-zA-Z/][^>]*>/.test(desc)) fail(`skills/${dir}/SKILL.md: description contains an XML-like tag`);
   const sv = head.match(/^\s+version:\s*"?([^"\n]+)"?$/m)?.[1];
   if (sv !== version) fail(`skills/${dir}/SKILL.md: metadata.version "${sv}" != "${version}"`);
   const words = text.slice(fm[0].length).split(/\s+/).filter(Boolean).length;
-  if (words > 5000) fail(`skills/${dir}/SKILL.md: ${words} words; keep the body under 5000 and move detail to references/`);
+  if (words > 5000)
+    fail(`skills/${dir}/SKILL.md: ${words} words; keep the body under 5000 and move detail to references/`);
   for (const ref of text.matchAll(/`(references\/[\w.-]+\.md)`/g)) {
     if (!existsSync(join(skillsDir, dir, ref[1]))) fail(`skills/${dir}/SKILL.md: missing ${ref[1]}`);
   }

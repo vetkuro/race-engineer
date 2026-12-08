@@ -29,9 +29,7 @@
         "longDescription": "Debriefs your track sessions like a race engineer: where you lose time against your best lap or a faster driver, why (braking, entry, minimum speed, exit), and 1-3 concrete things to try next session, adapted to your level. Reads your Vetkuro sessions through the read-only Vetkuro connector, or works on files exported from RaceChrono, AiM, MoTeC or VBOX, or on lap times alone.",
         "developerName": "Vetkuro sp. z o.o.",
         "category": "Productivity",
-        "capabilities": [
-          "Read"
-        ],
+        "capabilities": ["Read"],
         "websiteURL": "https://vetkuro.com",
         "privacyPolicyURL": "https://vetkuro.com/privacy-policy",
         "defaultPrompt": [
