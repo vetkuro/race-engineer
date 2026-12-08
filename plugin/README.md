@@ -28,6 +28,7 @@ In Claude Code: `/plugin install vetkuro-race-engineer --marketplace vetkuro/rac
 - Files you attach are analysed by your AI app like any other attachment; the plugin uploads them nowhere.
 - Disconnect the app at any time in your Vetkuro account; changing your Vetkuro password disconnects every AI app.
 - Privacy policy: https://vetkuro.com/privacy-policy
+- Connector documentation: https://docs.vetkuro.com/mcp
 
 ## More
 

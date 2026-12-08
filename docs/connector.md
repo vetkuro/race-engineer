@@ -1,5 +1,7 @@
 # Vetkuro connector (MCP server)
 
+> The published documentation is at [docs.vetkuro.com/mcp](https://docs.vetkuro.com/mcp). This file is the technical summary kept next to the plugin.
+
 The Vetkuro connector lets an AI app or agent read a driver's track-day data from [Vetkuro](https://vetkuro.com): sessions, laps, telemetry, tracks and leaderboards. It is a remote [Model Context Protocol](https://modelcontextprotocol.io) server. It only reads; nothing can be changed through it.
 
 |                |                                                                            |

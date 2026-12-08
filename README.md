@@ -145,7 +145,7 @@ The connector is optional: without it the skill works on files you attach and on
 | Gemini CLI                  | `gemini mcp add --transport http vetkuro https://mcp.vetkuro.com/mcp`, then `/mcp auth vetkuro` |
 | Cursor, VS Code, others     | Add a remote HTTP MCP server with the server URL                                                |
 
-Full reference (authentication, tools, limits, data access): [docs/connector.md](docs/connector.md).
+Full documentation: [docs.vetkuro.com/mcp](https://docs.vetkuro.com/mcp) (connecting each assistant, tools, security and data access, troubleshooting).
 
 Installed as a plugin or extension, the connector is already declared; you only sign in. The `vetkuro-setup` skill walks you through it in any app: ask "connect my Vetkuro account".
 

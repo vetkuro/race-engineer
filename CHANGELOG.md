@@ -4,7 +4,7 @@ All notable changes to this project. Versions follow [Semantic Versioning](https
 
 ## 0.7.3
 
-- Listing links for the Claude directory: `supportUrl`, `documentationUrl` and `termsOfServiceUrl` in `plugin/.claude-plugin/plugin.json`; terms of service also in the ChatGPT/Codex interface.
+- Listing links for the Claude directory: `supportUrl`, `documentationUrl` (docs.vetkuro.com/mcp) and `termsOfServiceUrl` in `plugin/.claude-plugin/plugin.json`; terms of service also in the ChatGPT/Codex interface.
 
 ## 0.7.2
 

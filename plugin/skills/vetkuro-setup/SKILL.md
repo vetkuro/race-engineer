@@ -70,4 +70,5 @@ Say these only when they come up:
 - Another driver's session, public ones included, is readable only when that driver shared it with this driver by name (sharing is in the Vetkuro app). Leaderboards and track records show names and times only.
 - Heart rate is never available to AI apps; the driver can see it in the Vetkuro app.
 - The driver can disconnect an AI app at any time in their Vetkuro account (connected AI apps); changing the Vetkuro password disconnects all of them.
+- Step-by-step guides per assistant, the tools and data access: https://docs.vetkuro.com/mcp
 - Privacy policy: https://vetkuro.com/privacy-policy
