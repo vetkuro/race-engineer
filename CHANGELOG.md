@@ -2,6 +2,10 @@
 
 All notable changes to this project. Versions follow [Semantic Versioning](https://semver.org); the version is the same in every manifest and skill (`node scripts/set-version.mjs X.Y.Z`).
 
+## 0.7.3
+
+- Listing links for the Claude directory: `supportUrl`, `documentationUrl` (docs.vetkuro.com/mcp) and `termsOfServiceUrl` in `plugin/.claude-plugin/plugin.json`; terms of service also in the ChatGPT/Codex interface.
+
 ## 0.7.2
 
 - MCP entries in `plugin/mcp.json` and `plugin/gemini-extension.json` are plain remote servers (URL only): the Claude directory refuses another tool's MCP list that carries OAuth settings. ChatGPT and Gemini CLI discover OAuth from the server's metadata.

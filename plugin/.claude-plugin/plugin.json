@@ -2,7 +2,7 @@
   "name": "vetkuro-race-engineer",
   "displayName": "Vetkuro Race Engineer",
   "icon": "./.claude-plugin/icon.png",
-  "version": "0.7.2",
+  "version": "0.7.3",
   "description": "Race engineer and driving coach for track-day telemetry: finds where the time goes, explains why from the traces and gives 1-3 concrete things to try next session. Works with the Vetkuro connector, exported logger files (RaceChrono, AiM, MoTeC, VBOX, CSV) or lap times alone.",
   "author": {
     "name": "Vetkuro sp. z o.o.",
@@ -10,6 +10,9 @@
   },
   "homepage": "https://vetkuro.com",
   "privacyPolicyUrl": "https://vetkuro.com/privacy-policy",
+  "termsOfServiceUrl": "https://vetkuro.com/docs/terms-and-conditions.pdf",
+  "supportUrl": "https://vetkuro.com/contact",
+  "documentationUrl": "https://docs.vetkuro.com/mcp",
   "repository": "https://github.com/vetkuro/race-engineer",
   "license": "Apache-2.0",
   "keywords": [

@@ -11,7 +11,7 @@ description: >
   biggest time losses, explains them from the traces, adapts to the driver's level and gives 1-3 concrete,
   testable things to try next session, with car setup and health as a secondary layer.
 metadata:
-  version: "0.7.2"
+  version: "0.7.3"
   author: "Vetkuro"
 ---
 

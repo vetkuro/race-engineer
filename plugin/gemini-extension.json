@@ -1,6 +1,6 @@
 {
   "name": "vetkuro-race-engineer",
-  "version": "0.7.2",
+  "version": "0.7.3",
   "description": "Race engineer and driving coach for track-day telemetry, with the Vetkuro connector.",
   "mcpServers": {
     "vetkuro": {
