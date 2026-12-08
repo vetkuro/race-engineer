@@ -38,7 +38,10 @@
           "How did my last track session go?",
           "Where am I losing time against my best lap?",
           "Plan my next track day"
-        ]
+        ],
+        "brandColor": "#2E61D4",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
       }
     }
   }
