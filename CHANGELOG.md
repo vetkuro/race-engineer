@@ -1,0 +1,13 @@
+# Changelog
+
+All notable changes to this project. Versions follow [Semantic Versioning](https://semver.org); the version is the same in every manifest and skill (`node scripts/set-version.mjs X.Y.Z`).
+
+## 0.7.0
+
+First public release.
+
+- `race-engineer` skill: session debriefs, time-loss analysis, driver coaching adapted to the driver's level, car engineering and health, data-quality rules, track-day planning. Works with the Vetkuro connector, exported logger files or lap times alone.
+- `vetkuro-setup` skill: connects Claude, ChatGPT, Gemini and coding agents to the Vetkuro MCP server and checks the connection.
+- GPS quality: grades recordings by accuracy and trace behaviour rather than satellite count; reads `speed_steps` and `path_excess` from the Vetkuro connector.
+- Zones follow the Vetkuro zone sets introduced in zone-engine 0.13.0: one zone per braking, including the following straight.
+- Manifests for Claude (plugin and marketplace), Agent Plugins 1.0 (ChatGPT, Codex), Gemini CLI and Copilot.

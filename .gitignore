@@ -1,0 +1,23 @@
+# OS files (the Claude directory blocks plugins that contain them)
+.DS_Store
+Thumbs.db
+desktop.ini
+__MACOSX/
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*~
+
+# Build output (scripts/build.sh)
+dist/
+*.plugin
+*.zip
+
+# Local tooling
+node_modules/
+.env
+.env.*
+tmp/
+.claude/settings.local.json

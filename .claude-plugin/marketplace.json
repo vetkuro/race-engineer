@@ -1,0 +1,17 @@
+{
+  "name": "vetkuro",
+  "owner": {
+    "name": "Vetkuro sp. z o.o.",
+    "url": "https://vetkuro.com"
+  },
+  "description": "Vetkuro plugins: race engineer and driving coach for track-day telemetry.",
+  "plugins": [
+    {
+      "name": "vetkuro-race-engineer",
+      "source": "./",
+      "description": "Race engineer and driving coach for track-day telemetry, with the Vetkuro connector.",
+      "category": "productivity",
+      "keywords": ["motorsport", "telemetry", "track day", "driver coaching"]
+    }
+  ]
+}

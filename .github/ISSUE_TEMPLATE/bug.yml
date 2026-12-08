@@ -1,0 +1,31 @@
+name: Wrong or unhelpful analysis
+description: The race engineer said something wrong, missed the point or couldn't read your data
+labels: [bug]
+body:
+  - type: input
+    id: app
+    attributes:
+      label: App or agent
+      placeholder: Claude, ChatGPT, Gemini, Codex, Claude Code, ...
+    validations:
+      required: true
+  - type: input
+    id: data
+    attributes:
+      label: Data
+      description: Vetkuro session, an export (RaceChrono, AiM, VBOX, MoTeC, CSV) or lap times, and the devices that recorded it
+    validations:
+      required: true
+  - type: textarea
+    id: asked
+    attributes:
+      label: What you asked
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What was wrong, and what you expected
+      description: Leave out personal data and links you don't want public.
+    validations:
+      required: true

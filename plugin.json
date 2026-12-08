@@ -1,0 +1,45 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "vetkuro-race-engineer",
+  "version": "0.7.0",
+  "description": "Race engineer and driving coach for track-day telemetry: finds where the time goes, explains why from the traces and gives 1-3 concrete things to try next session. Works with the Vetkuro connector, exported logger files (RaceChrono, AiM, MoTeC, VBOX, CSV) or lap times alone.",
+  "author": {
+    "name": "Vetkuro sp. z o.o.",
+    "url": "https://vetkuro.com"
+  },
+  "homepage": "https://vetkuro.com",
+  "repository": "https://github.com/vetkuro/race-engineer",
+  "license": "Apache-2.0",
+  "keywords": [
+    "motorsport",
+    "telemetry",
+    "track day",
+    "lap timing",
+    "driver coaching",
+    "race engineer",
+    "data analysis",
+    "vetkuro"
+  ],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/vetkuro-setup/SKILL.md",
+      "interface": {
+        "displayName": "Vetkuro Race Engineer",
+        "shortDescription": "Race engineer and driving coach for your track-day telemetry",
+        "longDescription": "Debriefs your track sessions like a race engineer: where you lose time against your best lap or a faster driver, why (braking, entry, minimum speed, exit), and 1-3 concrete things to try next session, adapted to your level. Reads your Vetkuro sessions through the read-only Vetkuro connector, or works on files exported from RaceChrono, AiM, MoTeC or VBOX, or on lap times alone.",
+        "developerName": "Vetkuro sp. z o.o.",
+        "category": "Productivity",
+        "capabilities": [
+          "Read"
+        ],
+        "websiteURL": "https://vetkuro.com",
+        "privacyPolicyURL": "https://vetkuro.com/privacy-policy",
+        "defaultPrompt": [
+          "How did my last track session go?",
+          "Where am I losing time against my best lap?",
+          "Plan my next track day"
+        ]
+      }
+    }
+  }
+}

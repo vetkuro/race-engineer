@@ -1,0 +1,11 @@
+name: Idea
+description: Something the race engineer should know or do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What and why
+      description: For technique or engineering advice, say where it comes from (data, a source, experience).
+    validations:
+      required: true

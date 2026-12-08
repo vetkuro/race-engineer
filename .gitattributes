@@ -1,0 +1,3 @@
+# Normalise line endings. Do not add export-ignore, export-subst or filter
+# attributes: the Claude plugin directory refuses to validate repositories with them.
+* text=auto eol=lf

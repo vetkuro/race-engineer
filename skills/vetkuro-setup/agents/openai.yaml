@@ -1,0 +1,3 @@
+interface:
+  display_name: "Connect Vetkuro"
+  short_description: "Connect your Vetkuro account and check it works"

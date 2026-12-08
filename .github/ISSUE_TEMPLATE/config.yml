@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Vetkuro app or account support
+    url: https://vetkuro.com/contact
+    about: Recording, the web analyzer, your account and subscriptions
+  - name: Security vulnerability
+    url: https://github.com/vetkuro/race-engineer/security/advisories/new
+    about: Report it privately, not as an issue
