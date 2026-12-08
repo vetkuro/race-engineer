@@ -54,7 +54,7 @@ jobs:
             echo "No skill or connector changes."
             exit 0
           fi
-          old=$(git show "$base:plugin/.claude-plugin/plugin.json" | node -p "JSON.parse(require('fs').readFileSync(0)).version")
+          old=$( (git show "$base:plugin/.claude-plugin/plugin.json" 2>/dev/null || git show "$base:.claude-plugin/plugin.json") | node -p "JSON.parse(require('fs').readFileSync(0)).version")
           new=$(node -p "require('./plugin/.claude-plugin/plugin.json').version")
           if [ "$old" = "$new" ]; then
             echo "::warning::The plugin changed but the version is still $new. Installed copies only update when it changes: run node scripts/set-version.mjs X.Y.Z and add a CHANGELOG entry before release."
