@@ -1,3 +1,6 @@
+![Vetkuro](assets/vetkuro-wordmark.svg#gh-light-mode-only)
+![Vetkuro](assets/vetkuro-wordmark-dark.svg#gh-dark-mode-only)
+
 # Vetkuro Race Engineer
 
 A race engineer and driving coach for your AI assistant. Give it your track-day data and it tells you where the time goes, why, and what to try next session: 1-3 concrete, testable changes, explained in plain language and adapted to your level, from first track day to experienced racer.
@@ -32,7 +35,7 @@ Recording is free, with no lap limit.
 
 ## Install
 
-Pick one route per app. A plugin or extension updates itself; copied skills you update by hand.
+Pick one route per app; installing two gives you every skill twice. See [Updates](#updates) for how each route stays current.
 
 <details>
 <summary><strong>Claude Code</strong></summary>
@@ -42,14 +45,14 @@ claude plugin marketplace add vetkuro/race-engineer
 claude plugin install vetkuro-race-engineer@vetkuro
 ```
 
-Adds both skills and the Vetkuro connector; sign in to Vetkuro when asked (`/mcp`).
+Adds both skills and the Vetkuro connector; sign in to Vetkuro when asked (`/mcp`). Turn on auto-update for the `vetkuro` marketplace in `/plugin` → Marketplaces (it's off for marketplaces outside the official ones).
 
 </details>
 
 <details>
 <summary><strong>Claude apps</strong> (claude.ai, desktop, mobile)</summary>
 
-Download `vetkuro-race-engineer-X.Y.Z.plugin` from [Releases](https://github.com/vetkuro/race-engineer/releases) and add it in Claude. It installs both skills and the Vetkuro connector; Claude asks you to sign in to Vetkuro the first time it needs your data. A listing in the Claude directory is on its way.
+A listing in the Claude directory is on its way; once it's live, add the plugin from there and it updates itself. Until then, download `vetkuro-race-engineer-X.Y.Z.plugin` from [Releases](https://github.com/vetkuro/race-engineer/releases) and add it in Claude (claude.ai/customize/plugins). It installs both skills and the Vetkuro connector; Claude asks you to sign in to Vetkuro the first time it needs your data. An uploaded file doesn't update: upload the new release to update.
 
 </details>
 
@@ -76,7 +79,7 @@ A listing in the ChatGPT plugin directory is on its way. Until then, connect Vet
 <summary><strong>Gemini CLI</strong></summary>
 
 ```bash
-gemini extensions install https://github.com/vetkuro/race-engineer
+gemini extensions install https://github.com/vetkuro/race-engineer --auto-update
 ```
 
 Then `/mcp auth vetkuro` to sign in.
@@ -110,6 +113,23 @@ npx skills@latest add vetkuro/race-engineer
 Copies the skills into your agent; run `npx skills update` to update. Add the Vetkuro connector separately if you want it.
 
 </details>
+
+## Updates
+
+Every release raises one version number in all manifests ([CHANGELOG](CHANGELOG.md)); clients that update compare it with the installed one.
+
+| Route | Updates |
+|---|---|
+| Claude directory (Claude apps, Claude Code) | Automatically, once the listing is live |
+| Claude Code, `vetkuro` marketplace | Automatically after you turn on auto-update for the marketplace in `/plugin`; otherwise `claude plugin update vetkuro-race-engineer@vetkuro` |
+| `.plugin` file or skill ZIP uploaded by hand | No: upload the new release |
+| Codex | Automatically at startup |
+| GitHub Copilot | Automatically after a one-time `autoUpdate: true` in its settings |
+| Gemini CLI | Automatically when installed with `--auto-update`; otherwise `gemini extensions update vetkuro-race-engineer` |
+| Gemini app (pasted skill) | No: paste the new `SKILL.md` |
+| skills.sh | `npx skills update` |
+
+The Vetkuro connector itself is a server: its changes reach every route at once, with nothing to update.
 
 ## Connect Vetkuro
 
@@ -150,6 +170,7 @@ Any language works.
 | `.claude-plugin/`, `.mcp.json` | Claude plugin and marketplace manifests (also read by Codex and Copilot) |
 | `plugin.json`, `mcp.json` | [Agent Plugins 1.0](https://agent-plugins.org) manifests (ChatGPT, Codex and other clients) |
 | `gemini-extension.json` | Gemini CLI extension manifest |
+| `assets/` | Icon and wordmarks (trademarks of Vetkuro sp. z o.o., not covered by the licence) |
 
 ## Privacy and data
 
