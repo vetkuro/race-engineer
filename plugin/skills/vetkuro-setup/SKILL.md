@@ -6,7 +6,7 @@ description: >
   when the Vetkuro tools (list_sessions, get_session, compare_laps) are missing or answer an authorisation
   error, or right after the race-engineer plugin was installed. Works in any language.
 metadata:
-  version: "0.7.2"
+  version: "0.7.3"
   author: "Vetkuro"
 ---
 
