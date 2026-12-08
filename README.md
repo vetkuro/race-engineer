@@ -118,16 +118,16 @@ Copies the skills into your agent; run `npx skills update` to update. Add the Ve
 
 Every release raises one version number in all manifests ([CHANGELOG](CHANGELOG.md)); clients that update compare it with the installed one.
 
-| Route | Updates |
-|---|---|
-| Claude directory (Claude apps, Claude Code) | Automatically, once the listing is live |
-| Claude Code, `vetkuro` marketplace | Automatically after you turn on auto-update for the marketplace in `/plugin`; otherwise `claude plugin update vetkuro-race-engineer@vetkuro` |
-| `.plugin` file or skill ZIP uploaded by hand | No: upload the new release |
-| Codex | Automatically at startup |
-| GitHub Copilot | Automatically after a one-time `autoUpdate: true` in its settings |
-| Gemini CLI | Automatically when installed with `--auto-update`; otherwise `gemini extensions update vetkuro-race-engineer` |
-| Gemini app (pasted skill) | No: paste the new `SKILL.md` |
-| skills.sh | `npx skills update` |
+| Route                                        | Updates                                                                                                                                      |
+| -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Claude directory (Claude apps, Claude Code)  | Automatically, once the listing is live                                                                                                      |
+| Claude Code, `vetkuro` marketplace           | Automatically after you turn on auto-update for the marketplace in `/plugin`; otherwise `claude plugin update vetkuro-race-engineer@vetkuro` |
+| `.plugin` file or skill ZIP uploaded by hand | No: upload the new release                                                                                                                   |
+| Codex                                        | Automatically at startup                                                                                                                     |
+| GitHub Copilot                               | Automatically after a one-time `autoUpdate: true` in its settings                                                                            |
+| Gemini CLI                                   | Automatically when installed with `--auto-update`; otherwise `gemini extensions update vetkuro-race-engineer`                                |
+| Gemini app (pasted skill)                    | No: paste the new `SKILL.md`                                                                                                                 |
+| skills.sh                                    | `npx skills update`                                                                                                                          |
 
 The Vetkuro connector itself is a server: its changes reach every route at once, with nothing to update.
 
@@ -138,13 +138,13 @@ The connector is optional: without it the skill works on files you attach and on
 - **Server:** `https://mcp.vetkuro.com/mcp` (Streamable HTTP)
 - **Sign-in:** OAuth with your Vetkuro account, read-only. No API key.
 
-| App or agent | How |
-|---|---|
+| App or agent                | How                                                                                             |
+| --------------------------- | ----------------------------------------------------------------------------------------------- |
 | Claude, ChatGPT, Gemini app | Add a custom connector (app) with the server URL in the app's settings, then sign in to Vetkuro |
-| Claude Code | `claude mcp add --transport http vetkuro https://mcp.vetkuro.com/mcp`, then `/mcp` |
-| Codex | `codex mcp add vetkuro --url https://mcp.vetkuro.com/mcp`, then `codex mcp login vetkuro` |
-| Gemini CLI | `gemini mcp add --transport http vetkuro https://mcp.vetkuro.com/mcp`, then `/mcp auth vetkuro` |
-| Cursor, VS Code, others | Add a remote HTTP MCP server with the server URL |
+| Claude Code                 | `claude mcp add --transport http vetkuro https://mcp.vetkuro.com/mcp`, then `/mcp`              |
+| Codex                       | `codex mcp add vetkuro --url https://mcp.vetkuro.com/mcp`, then `codex mcp login vetkuro`       |
+| Gemini CLI                  | `gemini mcp add --transport http vetkuro https://mcp.vetkuro.com/mcp`, then `/mcp auth vetkuro` |
+| Cursor, VS Code, others     | Add a remote HTTP MCP server with the server URL                                                |
 
 Installed as a plugin or extension, the connector is already declared; you only sign in. The `vetkuro-setup` skill walks you through it in any app: ask "connect my Vetkuro account".
 
@@ -162,15 +162,15 @@ Any language works.
 
 ## What's inside
 
-| Path | What it is |
-|---|---|
-| [`skills/race-engineer`](skills/race-engineer/SKILL.md) | The coach: analysis loop, reading the driver's level, debrief format, charts |
+| Path                                                                 | What it is                                                                                                                                                                   |
+| -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`skills/race-engineer`](skills/race-engineer/SKILL.md)              | The coach: analysis loop, reading the driver's level, debrief format, charts                                                                                                 |
 | [`skills/race-engineer/references`](skills/race-engineer/references) | Coaching language, analysis method, driver technique, car engineering, data quality, track-day planning, and one adapter per data source (Vetkuro connector, exported files) |
-| [`skills/vetkuro-setup`](skills/vetkuro-setup/SKILL.md) | Connects your app or agent to Vetkuro and checks it works |
-| `.claude-plugin/`, `.mcp.json` | Claude plugin and marketplace manifests (also read by Codex and Copilot) |
-| `plugin.json`, `mcp.json` | [Agent Plugins 1.0](https://agent-plugins.org) manifests (ChatGPT, Codex and other clients) |
-| `gemini-extension.json` | Gemini CLI extension manifest |
-| `assets/` | Icon and wordmarks (trademarks of Vetkuro sp. z o.o., not covered by the licence) |
+| [`skills/vetkuro-setup`](skills/vetkuro-setup/SKILL.md)              | Connects your app or agent to Vetkuro and checks it works                                                                                                                    |
+| `.claude-plugin/`, `.mcp.json`                                       | Claude plugin and marketplace manifests (also read by Codex and Copilot)                                                                                                     |
+| `plugin.json`, `mcp.json`                                            | [Agent Plugins 1.0](https://agent-plugins.org) manifests (ChatGPT, Codex and other clients)                                                                                  |
+| `gemini-extension.json`                                              | Gemini CLI extension manifest                                                                                                                                                |
+| `assets/`                                                            | Icon and wordmarks (trademarks of Vetkuro sp. z o.o., not covered by the licence)                                                                                            |
 
 ## Privacy and data
 

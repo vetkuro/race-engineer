@@ -14,9 +14,11 @@ const root = new URL('..', import.meta.url).pathname;
 
 for (const file of ['.claude-plugin/plugin.json', 'plugin.json', 'gemini-extension.json']) {
   const p = join(root, file);
-  const data = JSON.parse(readFileSync(p, 'utf8'));
-  data.version = version;
-  writeFileSync(p, JSON.stringify(data, null, 2) + '\n');
+  // Replace the top-level "version" in place, so the file keeps its formatting.
+  const text = readFileSync(p, 'utf8');
+  const next = text.replace(/^(  "version":\s*)"[^"]*"/m, `$1"${version}"`);
+  if (next === text && JSON.parse(text).version !== version) throw new Error(`${file}: no top-level "version"`);
+  writeFileSync(p, next);
 }
 for (const dir of readdirSync(join(root, 'skills'))) {
   const p = join(root, 'skills', dir, 'SKILL.md');

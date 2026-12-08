@@ -6,13 +6,13 @@ Rules for anyone (person or agent) changing this repository.
 
 Agent Skills for track-day telemetry coaching, packaged for several clients from one source:
 
-| File | Read by |
-|---|---|
-| `skills/*/SKILL.md` + `references/` | Every client (Agent Skills standard) |
-| `skills/*/agents/openai.yaml` | Codex skill picker (display name, short description) |
-| `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.mcp.json` | Claude Code and Claude apps; Codex and Copilot fall back to them |
-| `plugin.json`, `mcp.json` | Agent Plugins 1.0 clients (ChatGPT, Codex, Cursor, Copilot, VS Code) |
-| `gemini-extension.json` | Gemini CLI |
+| File                                                                         | Read by                                                              |
+| ---------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `skills/*/SKILL.md` + `references/`                                          | Every client (Agent Skills standard)                                 |
+| `skills/*/agents/openai.yaml`                                                | Codex skill picker (display name, short description)                 |
+| `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.mcp.json` | Claude Code and Claude apps; Codex and Copilot fall back to them     |
+| `plugin.json`, `mcp.json`                                                    | Agent Plugins 1.0 clients (ChatGPT, Codex, Cursor, Copilot, VS Code) |
+| `gemini-extension.json`                                                      | Gemini CLI                                                           |
 
 The skills are the product; the manifests only package them. Never let a manifest say something the skills don't.
 
@@ -28,18 +28,20 @@ The skills are the product; the manifests only package them. Never let a manifes
 
 ## Versions and releases
 
-- One version everywhere: `node scripts/set-version.mjs X.Y.Z`, then add `## X.Y.Z` to `CHANGELOG.md`.
-- Raise the version with every change users should get: Claude and Codex update installed plugins only when it changes.
-- Tag `vX.Y.Z` on `main` to release: the Release workflow checks, builds `dist/` (`scripts/build.sh`) and attaches the files to a GitHub release.
+- One version everywhere: `node scripts/set-version.mjs X.Y.Z`, then add `## X.Y.Z` to `CHANGELOG.md` (its text becomes the release notes).
+- Raise the version with every change users should get: Claude, Codex and Gemini CLI update installed copies only when it changes. CI warns on a pull request that changes the skills or the connector without a new version.
+- Releasing is merging: when `main` carries a version that has no tag yet, the Release workflow checks, builds `dist/` (`scripts/build.sh`), tags `vX.Y.Z` and publishes a GitHub release with the files. Don't tag by hand.
+- The Claude directory follows `main` on its own once the plugin is listed.
 
 ## Before every commit
 
 ```bash
 node scripts/check.mjs
-claude plugin validate . --profile directory   # if Claude Code is installed
+npx prettier@3.10.2 --write .                 # formatting (skill Markdown is excluded: padding costs tokens)
+claude plugin validate . --profile directory  # if Claude Code is installed
 ```
 
-Both run in CI (`.github/workflows/check.yml`).
+All three run in CI (`.github/workflows/check.yml`), with a test build of the release files. A weekly job checks the links in the Markdown files and opens an issue when one breaks.
 
 ## Directory constraints (Claude, ChatGPT)
 

@@ -9,19 +9,55 @@ permissions:
   contents: read
 
 jobs:
-  check:
+  format:
+    name: Formatting
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: npx -y prettier@3.10.2 --check .
 
-      - uses: actions/setup-node@v4
+  plugin:
+    name: Manifests and skills
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
 
-      - name: Manifests, versions and skills
+      - name: Versions, frontmatter, files
         run: node scripts/check.mjs
 
       - name: Claude plugin validation (directory rules)
         run: |
           npm install -g @anthropic-ai/claude-code
           claude plugin validate . --profile directory
+
+      - name: Build the release files
+        run: sh scripts/build.sh
+
+  version:
+    name: Version raised
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Skill changes come with a new version
+        run: |
+          base=${{ github.event.pull_request.base.sha }}
+          if git diff --quiet "$base" HEAD -- skills .mcp.json mcp.json; then
+            echo "No skill or connector changes."
+            exit 0
+          fi
+          old=$(git show "$base:.claude-plugin/plugin.json" | node -p "JSON.parse(require('fs').readFileSync(0)).version")
+          new=$(node -p "require('./.claude-plugin/plugin.json').version")
+          if [ "$old" = "$new" ]; then
+            echo "::warning::Skills or the connector changed but the version is still $new. Installed copies only update when it changes: run node scripts/set-version.mjs X.Y.Z and add a CHANGELOG entry before release."
+          else
+            echo "Version $old -> $new"
+          fi
