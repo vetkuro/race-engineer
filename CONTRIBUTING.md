@@ -17,7 +17,7 @@ Leave out anything private: no personal data, no session links you don't want pu
 1. Read [AGENTS.md](AGENTS.md): the rules for writing the skills and the release process.
 2. Keep each change focused: one correction or one new capability per pull request.
 3. For technique and engineering content, say where it comes from (data, a source, experience) in the pull request.
-4. Run `node scripts/check.mjs` and `npx prettier@3.10.2 --write .` (and `claude plugin validate . --profile directory` if you have Claude Code).
+4. Run `node scripts/check.mjs` and `npx prettier@3.10.2 --write .` (and `claude plugin validate plugin --profile directory` if you have Claude Code).
 5. Don't bump the version in a pull request; maintainers do it when releasing.
 
 By contributing you agree that your contribution is licensed under the [Apache License 2.0](LICENSE).

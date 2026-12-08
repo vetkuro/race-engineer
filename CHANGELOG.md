@@ -2,6 +2,12 @@
 
 All notable changes to this project. Versions follow [Semantic Versioning](https://semver.org); the version is the same in every manifest and skill (`node scripts/set-version.mjs X.Y.Z`).
 
+## 0.7.1
+
+- The plugin moved to `plugin/`, so the Claude directory scans only what clients install; tooling stays at the repository root. Install commands are unchanged.
+- Gemini CLI installs from release archives (`{platform}.vetkuro-race-engineer.zip`) with `gemini-extension.json` at their root.
+- `plugin/README.md` is the directory listing; `scripts/check.mjs` enforces the directory's file allow-list inside `plugin/`.
+
 ## 0.7.0
 
 First public release.

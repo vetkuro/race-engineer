@@ -1,24 +1,32 @@
 #!/bin/sh
-# Builds the files for manual installs into dist/:
-#   vetkuro-race-engineer-X.Y.Z.plugin  the whole plugin (Claude: drop it into a chat to install)
-#   race-engineer-X.Y.Z.zip             the race-engineer skill alone (upload in apps that take a skill ZIP)
-#   vetkuro-setup-X.Y.Z.zip             the setup skill alone
+# Builds the release files into dist/:
+#   vetkuro-race-engineer-X.Y.Z.plugin     the whole plugin (Claude: add it in claude.ai/customize/plugins);
+#                                          also the ZIP to upload to the ChatGPT/Codex plugin portal
+#   race-engineer-X.Y.Z.zip                the race-engineer skill alone (apps that take a skill ZIP)
+#   vetkuro-setup-X.Y.Z.zip                the setup skill alone
+#   {darwin,linux,win32}.vetkuro-race-engineer.zip
+#                                          Gemini CLI extension archives, gemini-extension.json at their root
+#                                          (Gemini picks the asset named after the user's platform)
 # Usage: sh scripts/build.sh
 set -eu
 
 cd "$(dirname "$0")/.."
-version=$(node -p "require('./.claude-plugin/plugin.json').version")
-name=$(node -p "require('./.claude-plugin/plugin.json').name")
+version=$(node -p "require('./plugin/.claude-plugin/plugin.json').version")
+name=$(node -p "require('./plugin/.claude-plugin/plugin.json').name")
+out=$(pwd)/dist
 
-rm -rf dist
-mkdir -p dist
+rm -rf "$out"
+mkdir -p "$out"
 
-zip -qr "dist/$name-$version.plugin" . \
-  -x '.git/*' 'dist/*' 'node_modules/*' '.github/*' 'scripts/*' '*.DS_Store'
+(cd plugin && zip -qr "$out/$name-$version.plugin" . -x '*.DS_Store')
 
-for skill in skills/*/; do
-  skill=$(basename "$skill")
-  (cd skills && zip -qr "../dist/$skill-$version.zip" "$skill" -x '*.DS_Store')
+for platform in darwin linux win32; do
+  cp "$out/$name-$version.plugin" "$out/$platform.$name.zip"
 done
 
-ls -l dist
+for skill in plugin/skills/*/; do
+  skill=$(basename "$skill")
+  (cd plugin/skills && zip -qr "$out/$skill-$version.zip" "$skill" -x '*.DS_Store')
+done
+
+ls -l "$out"

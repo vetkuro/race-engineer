@@ -41,8 +41,7 @@ Pick one route per app; installing two gives you every skill twice. See [Updates
 <summary><strong>Claude Code</strong></summary>
 
 ```bash
-claude plugin marketplace add vetkuro/race-engineer
-claude plugin install vetkuro-race-engineer@vetkuro
+claude plugin install vetkuro-race-engineer --marketplace vetkuro/race-engineer
 ```
 
 Adds both skills and the Vetkuro connector; sign in to Vetkuro when asked (`/mcp`). Turn on auto-update for the `vetkuro` marketplace in `/plugin` → Marketplaces (it's off for marketplaces outside the official ones).
@@ -89,7 +88,7 @@ Then `/mcp auth vetkuro` to sign in.
 <details>
 <summary><strong>Gemini app</strong></summary>
 
-Add Vetkuro as a custom connected app at [gemini.google.com](https://gemini.google.com) (see [Connect Vetkuro](#connect-vetkuro); Google offers custom connected apps in English only for now). Gemini's own skills are created in the app: paste the contents of [`skills/race-engineer/SKILL.md`](skills/race-engineer/SKILL.md) into a new skill.
+Add Vetkuro as a custom connected app at [gemini.google.com](https://gemini.google.com) (see [Connect Vetkuro](#connect-vetkuro); Google offers custom connected apps in English only for now). Gemini's own skills are created in the app: paste the contents of [`plugin/skills/race-engineer/SKILL.md`](plugin/skills/race-engineer/SKILL.md) into a new skill.
 
 </details>
 
@@ -162,15 +161,18 @@ Any language works.
 
 ## What's inside
 
-| Path                                                                 | What it is                                                                                                                                                                   |
-| -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`skills/race-engineer`](skills/race-engineer/SKILL.md)              | The coach: analysis loop, reading the driver's level, debrief format, charts                                                                                                 |
-| [`skills/race-engineer/references`](skills/race-engineer/references) | Coaching language, analysis method, driver technique, car engineering, data quality, track-day planning, and one adapter per data source (Vetkuro connector, exported files) |
-| [`skills/vetkuro-setup`](skills/vetkuro-setup/SKILL.md)              | Connects your app or agent to Vetkuro and checks it works                                                                                                                    |
-| `.claude-plugin/`, `.mcp.json`                                       | Claude plugin and marketplace manifests (also read by Codex and Copilot)                                                                                                     |
-| `plugin.json`, `mcp.json`                                            | [Agent Plugins 1.0](https://agent-plugins.org) manifests (ChatGPT, Codex and other clients)                                                                                  |
-| `gemini-extension.json`                                              | Gemini CLI extension manifest                                                                                                                                                |
-| `assets/`                                                            | Icon and wordmarks (trademarks of Vetkuro sp. z o.o., not covered by the licence)                                                                                            |
+Everything an app installs lives in [`plugin/`](plugin); the rest of the repository is tooling.
+
+| Path                                                                               | What it is                                                                                                                                                                   |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`plugin/skills/race-engineer`](plugin/skills/race-engineer/SKILL.md)              | The coach: analysis loop, reading the driver's level, debrief format, charts                                                                                                 |
+| [`plugin/skills/race-engineer/references`](plugin/skills/race-engineer/references) | Coaching language, analysis method, driver technique, car engineering, data quality, track-day planning, and one adapter per data source (Vetkuro connector, exported files) |
+| [`plugin/skills/vetkuro-setup`](plugin/skills/vetkuro-setup/SKILL.md)              | Connects your app or agent to Vetkuro and checks it works                                                                                                                    |
+| `plugin/.claude-plugin/plugin.json`, `plugin/.mcp.json`                            | Claude plugin manifest and connector (also read by Codex and Copilot)                                                                                                        |
+| `plugin/plugin.json`, `plugin/mcp.json`                                            | [Agent Plugins 1.0](https://agent-plugins.org) manifests (ChatGPT, Codex and other clients)                                                                                  |
+| `plugin/gemini-extension.json`                                                     | Gemini CLI extension manifest (installed from the release archives)                                                                                                          |
+| `.claude-plugin/marketplace.json`                                                  | The `vetkuro` marketplace for Claude Code, Codex and Copilot                                                                                                                 |
+| `scripts/`, `.github/`                                                             | Checks, version bump, release build and CI                                                                                                                                   |
 
 ## Privacy and data
 
