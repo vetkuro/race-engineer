@@ -7,11 +7,12 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 const root = new URL('..', import.meta.url).pathname;
+const plugin = join(root, 'plugin'); // the folder the plugin directories read and scan
 const errors = [];
 const fail = (msg) => errors.push(msg);
-const json = (p) => {
+const json = (p, base = plugin) => {
   try {
-    return JSON.parse(readFileSync(join(root, p), 'utf8'));
+    return JSON.parse(readFileSync(join(base, p), 'utf8'));
   } catch (e) {
     fail(`${p}: ${e.message}`);
     return {};
@@ -20,7 +21,7 @@ const json = (p) => {
 
 // Manifests
 const claude = json('.claude-plugin/plugin.json');
-const market = json('.claude-plugin/marketplace.json');
+const market = json('.claude-plugin/marketplace.json', root);
 const portable = json('plugin.json');
 const gemini = json('gemini-extension.json');
 const mcpClaude = json('.mcp.json');
@@ -40,8 +41,8 @@ for (const [file, m] of [
 }
 if (portable.$schema !== 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json')
   fail('plugin.json: wrong $schema');
-if (!market.plugins?.some((p) => p.name === name && p.source === './'))
-  fail(`marketplace.json: no entry for ${name} with source "./"`);
+if (!market.plugins?.some((p) => p.name === name && p.source === './plugin'))
+  fail(`marketplace.json: no entry for ${name} with source "./plugin"`);
 
 // One MCP server, the same URL everywhere
 const url = mcpClaude.mcpServers?.vetkuro?.url;
@@ -52,7 +53,7 @@ if (mcpPortable.mcpServers?.vetkuro?.type !== 'streamable-http') fail('mcp.json:
 if (gemini.mcpServers?.vetkuro?.httpUrl !== url) fail('gemini-extension.json: httpUrl differs from .mcp.json');
 
 // Skills
-const skillsDir = join(root, 'skills');
+const skillsDir = join(plugin, 'skills');
 for (const dir of readdirSync(skillsDir)) {
   const file = join(skillsDir, dir, 'SKILL.md');
   if (!existsSync(file)) {
@@ -90,20 +91,30 @@ for (const dir of readdirSync(skillsDir)) {
 const changelog = readFileSync(join(root, 'CHANGELOG.md'), 'utf8');
 if (!changelog.includes(`## ${version}`)) fail(`CHANGELOG.md: no "## ${version}" section`);
 
-// Files plugin directories refuse
+// Inside plugin/: only what the Claude directory accepts from organisations that aren't
+// Verified (Markdown, text, JSON, YAML, PNG/JPEG/GIF/WebP/ICO images, LICENSE), each under
+// 256 KiB, no CLAUDE.md or AGENTS.md. Everything else (scripts, tooling) lives outside plugin/.
+const allowed = /\.(md|txt|json|ya?ml|png|jpe?g|gif|webp|ico)$/i;
 const banned = new Set(['.DS_Store', 'Thumbs.db', 'desktop.ini', '__MACOSX']);
-const walk = (d) => {
+const walk = (d, inPlugin) => {
   for (const e of readdirSync(d)) {
     if (e === '.git' || e === 'node_modules' || e === 'dist') continue;
     const p = join(d, e);
     const rel = relative(root, p);
     if (banned.has(e)) fail(`${rel}: system file`);
     const st = statSync(p);
-    if (st.isDirectory()) walk(p);
-    else if (st.size > 256 * 1024) fail(`${rel}: ${Math.round(st.size / 1024)} KiB (keep files under 256 KiB)`);
+    if (st.isDirectory()) {
+      walk(p, inPlugin || p === plugin);
+      continue;
+    }
+    if (!inPlugin) continue;
+    if (st.size > 256 * 1024) fail(`${rel}: ${Math.round(st.size / 1024)} KiB (keep files under 256 KiB)`);
+    if (/^(claude|claude\.local|agents)\.md$/i.test(e)) fail(`${rel}: the directory refuses ${e} in a plugin`);
+    else if (e !== 'LICENSE' && !allowed.test(e))
+      fail(`${rel}: file type the directory refuses in a plugin; keep it outside plugin/`);
   }
 };
-walk(root);
+walk(root, false);
 
 if (errors.length) {
   console.error(errors.map((e) => `✗ ${e}`).join('\n'));

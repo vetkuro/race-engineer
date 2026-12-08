@@ -4,15 +4,19 @@ Rules for anyone (person or agent) changing this repository.
 
 ## What this is
 
-Agent Skills for track-day telemetry coaching, packaged for several clients from one source:
+Agent Skills for track-day telemetry coaching, packaged for several clients from one source. Everything a client installs lives in `plugin/`; the repository root holds the tooling.
 
-| File                                                                         | Read by                                                              |
-| ---------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| `skills/*/SKILL.md` + `references/`                                          | Every client (Agent Skills standard)                                 |
-| `skills/*/agents/openai.yaml`                                                | Codex skill picker (display name, short description)                 |
-| `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.mcp.json` | Claude Code and Claude apps; Codex and Copilot fall back to them     |
-| `plugin.json`, `mcp.json`                                                    | Agent Plugins 1.0 clients (ChatGPT, Codex, Cursor, Copilot, VS Code) |
-| `gemini-extension.json`                                                      | Gemini CLI                                                           |
+| File                                                    | Read by                                                                         |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `plugin/skills/*/SKILL.md` + `references/`              | Every client (Agent Skills standard)                                            |
+| `plugin/skills/*/agents/openai.yaml`                    | Codex skill picker (display name, short description)                            |
+| `plugin/.claude-plugin/plugin.json`, `plugin/.mcp.json` | Claude Code and Claude apps; Codex and Copilot fall back to them                |
+| `plugin/plugin.json`, `plugin/mcp.json`                 | Agent Plugins 1.0 clients (ChatGPT, Codex, Cursor, Copilot, VS Code)            |
+| `plugin/gemini-extension.json`                          | Gemini CLI, from the `{platform}.vetkuro-race-engineer.zip` release archives    |
+| `plugin/README.md`                                      | The Claude directory listing text                                               |
+| `.claude-plugin/marketplace.json`                       | The `vetkuro` marketplace (Claude Code, Codex, Copilot), pointing at `./plugin` |
+
+Why the split: the Claude directory scans only the plugin folder, and from an organisation that isn't Verified it refuses anything but Markdown, text, JSON, YAML, images and LICENSE, and refuses CLAUDE.md and AGENTS.md. Scripts, CI and editor config therefore stay outside `plugin/`; `scripts/check.mjs` enforces the allow-list.
 
 The skills are the product; the manifests only package them. Never let a manifest say something the skills don't.
 
@@ -29,7 +33,7 @@ The skills are the product; the manifests only package them. Never let a manifes
 ## Versions and releases
 
 - One version everywhere: `node scripts/set-version.mjs X.Y.Z`, then add `## X.Y.Z` to `CHANGELOG.md` (its text becomes the release notes).
-- Raise the version with every change users should get: Claude, Codex and Gemini CLI update installed copies only when it changes. CI warns on a pull request that changes the skills or the connector without a new version.
+- Raise the version with every change users should get: Claude, Codex and Gemini CLI update installed copies only when it changes. CI warns on a pull request that changes `plugin/` without a new version.
 - Releasing is merging: when `main` carries a version that has no tag yet, the Release workflow checks, builds `dist/` (`scripts/build.sh`), tags `vX.Y.Z` and publishes a GitHub release with the files. Don't tag by hand.
 - The Claude directory follows `main` on its own once the plugin is listed.
 
@@ -38,15 +42,16 @@ The skills are the product; the manifests only package them. Never let a manifes
 ```bash
 node scripts/check.mjs
 npx prettier@3.10.2 --write .                 # formatting (skill Markdown is excluded: padding costs tokens)
-claude plugin validate . --profile directory  # if Claude Code is installed
+claude plugin validate plugin --profile directory  # if Claude Code is installed
 ```
 
 All three run in CI (`.github/workflows/check.yml`), with a test build of the release files. A weekly job checks the links in the Markdown files and opens an issue when one breaks.
 
 ## Directory constraints (Claude, ChatGPT)
 
+- In `plugin/`: only Markdown, text, JSON, YAML, PNG/JPEG/GIF/WebP/ICO images and LICENSE (no SVG, scripts, dotfiles other than `.claude-plugin/` and `.mcp.json`, CLAUDE.md or AGENTS.md).
 - No `.DS_Store`, `Thumbs.db`, `desktop.ini`, `__MACOSX`; no symlinks, submodules or Git LFS.
-- Every file under 256 KiB; only text files and PNG/JPEG/GIF/WebP images.
+- Every file in `plugin/` under 256 KiB.
 - No `export-ignore`, `export-subst` or `filter` in `.gitattributes`.
 - The MCP server stays remote (`https://`), OAuth only: no API keys or tokens in any file.
 - The plugin `name` (`vetkuro-race-engineer`) is set at the first directory submission; don't rename it.
