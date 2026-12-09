@@ -70,7 +70,7 @@ Then `codex mcp login vetkuro` to sign in.
 <details>
 <summary><strong>ChatGPT</strong></summary>
 
-A listing in the ChatGPT plugin directory is on its way. Until then, connect Vetkuro as a custom connector (see [Connect Vetkuro](#connect-vetkuro)) and, where your plan supports custom skills, upload `race-engineer-X.Y.Z.zip` from [Releases](https://github.com/vetkuro/race-engineer/releases).
+A listing in the ChatGPT plugin directory is on its way (the package is `vetkuro-race-engineer-X.Y.Z-chatgpt.zip` in each release). Until then, connect Vetkuro as a custom connector (see [Connect Vetkuro](#connect-vetkuro)) and, where your plan supports custom skills, upload `race-engineer-X.Y.Z.zip` from [Releases](https://github.com/vetkuro/race-engineer/releases).
 
 </details>
 
@@ -173,6 +173,7 @@ Everything an app installs lives in [`plugin/`](plugin); the rest of the reposit
 | `plugin/.claude-plugin/plugin.json`, `plugin/.mcp.json`                            | Claude plugin manifest and connector (also read by Codex and Copilot)                                                                                                        |
 | `plugin/plugin.json`, `plugin/mcp.json`                                            | [Agent Plugins 1.0](https://agent-plugins.org) manifests (ChatGPT, Codex and other clients)                                                                                  |
 | `plugin/gemini-extension.json`                                                     | Gemini CLI extension manifest (installed from the release archives)                                                                                                          |
+| `openai/`                                                                          | OAuth settings and release notes added to the ChatGPT/Codex package                                                                                                          |
 | `.claude-plugin/marketplace.json`                                                  | The `vetkuro` marketplace for Claude Code, Codex and Copilot                                                                                                                 |
 | `scripts/`, `.github/`                                                             | Checks, version bump, release build and CI                                                                                                                                   |
 

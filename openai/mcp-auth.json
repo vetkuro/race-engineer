@@ -1,0 +1,8 @@
+{
+  "type": "oauth",
+  "authorizationUrl": "https://mcp.vetkuro.com/oauth/authorize",
+  "tokenUrl": "https://mcp.vetkuro.com/oauth/token",
+  "registrationUrl": "https://mcp.vetkuro.com/oauth/register",
+  "client": { "mode": "dcr" },
+  "baseScopes": ["read"]
+}

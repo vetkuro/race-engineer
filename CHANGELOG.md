@@ -2,6 +2,11 @@
 
 All notable changes to this project. Versions follow [Semantic Versioning](https://semver.org); the version is the same in every manifest and skill (`node scripts/set-version.mjs X.Y.Z`).
 
+## 0.7.4
+
+- ChatGPT/Codex package: `vetkuro-race-engineer-X.Y.Z-chatgpt.zip` in each release, with the OAuth settings OpenAI requires in `mcp.json` (kept out of `plugin/`, where the Claude directory refuses them) and release notes from this changelog.
+- ChatGPT listing: subtitle within 30 characters, support URL, dark-mode brand colour, a fuller description.
+
 ## 0.7.3
 
 - Listing links for the Claude directory: `supportUrl`, `documentationUrl` (docs.vetkuro.com/mcp) and `termsOfServiceUrl` in `plugin/.claude-plugin/plugin.json`; terms of service also in the ChatGPT/Codex interface.

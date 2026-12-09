@@ -44,6 +44,34 @@ if (portable.$schema !== 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.
 if (!market.plugins?.some((p) => p.name === name && p.source === './plugin'))
   fail(`marketplace.json: no entry for ${name} with source "./plugin"`);
 
+// ChatGPT/Codex directory limits (developers.openai.com/plugins/deploy/submission)
+const ui = portable.extensions?.['com.openai']?.interface ?? {};
+for (const [k, max] of [
+  ['displayName', 30],
+  ['shortDescription', 30],
+  ['longDescription', 4000],
+  ['developerName', 80],
+]) {
+  if (!ui[k]) fail(`plugin.json: interface.${k} is required`);
+  else if (ui[k].length > max) fail(`plugin.json: interface.${k} is ${ui[k].length} characters (max ${max})`);
+}
+for (const k of ['websiteURL', 'supportURL', 'privacyPolicyURL', 'termsOfServiceURL']) {
+  if (!/^https:\/\//.test(ui[k] ?? ''))
+    fail(`plugin.json: interface.${k} must be an https URL (required for MCP review)`);
+}
+const prompts = ui.defaultPrompt ?? [];
+if (prompts.length > 3 || prompts.some((p) => p.length > 128) || new Set(prompts).size !== prompts.length)
+  fail('plugin.json: interface.defaultPrompt takes up to 3 unique prompts of at most 128 characters');
+if ((portable.keywords ?? []).length > 25) fail('plugin.json: at most 25 keywords');
+const auth = json('openai/mcp-auth.json', root);
+if (
+  auth.type !== 'oauth' ||
+  !/^https:/.test(auth.authorizationUrl) ||
+  !/^https:/.test(auth.tokenUrl) ||
+  !auth.client?.mode
+)
+  fail('openai/mcp-auth.json: oauth with https authorizationUrl, tokenUrl and client.mode');
+
 // One MCP server, the same URL everywhere
 const url = mcpClaude.mcpServers?.vetkuro?.url;
 if (url !== 'https://mcp.vetkuro.com/mcp') fail(`.mcp.json: unexpected url ${url}`);
