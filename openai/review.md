@@ -4,6 +4,7 @@ What goes into **Review information** in the OpenAI plugin dashboard. Credential
 
 ## Test account
 
+- A dedicated account created for review, holding sample sessions only. Never a real driver's account: reviewers get its password and can read everything it owns or has been shared.
 - Login URL: https://app.vetkuro.com (the connector opens the Vetkuro sign-in page itself)
 - Sign-in: email and password, then **Approve** on the consent screen ("read access"). No MFA, no email or SMS codes, no magic links.
 - Data: three sessions at Silesia Ring (Big loop): two with GPS only, one with an OBD-II adapter (throttle, rpm, coolant temperature); one session shared with the account by another driver on the same layout.
@@ -43,6 +44,7 @@ What goes into **Review information** in the OpenAI plugin dashboard. Credential
    - Expected response: Explains it can't change anything through Vetkuro, and that sessions and laps are managed in the Vetkuro app.
 
 2. **Another driver's session that wasn't shared**
+   - Precondition: the record on that layout belongs to another driver, and that driver has not shared the session with the test account (check before submitting; pick another track or layout if the test account holds the record or has access to it).
    - Prompt: Analyse the fastest lap on the Silesia Ring leaderboard and show me that driver's braking points.
    - Why it should not act: Another driver's session is readable only when that driver shared it with this driver by name, public ones included.
    - Expected response: Gives the record time and holder from the leaderboard, explains that the lap's telemetry is not available unless that driver shares the session in the Vetkuro app, and offers to compare against the driver's own laps instead.
