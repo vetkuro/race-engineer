@@ -71,6 +71,14 @@ if (
   !auth.client?.mode
 )
   fail('openai/mcp-auth.json: oauth with https authorizationUrl, tokenUrl and client.mode');
+// Per client mode (OpenAI): dcr needs an https registrationUrl, provided a clientId, cimd only the mode.
+const mode = auth.client?.mode;
+if (!['dcr', 'provided', 'cimd'].includes(mode))
+  fail(`openai/mcp-auth.json: client.mode "${mode}" is not dcr, provided or cimd`);
+if (mode === 'dcr' && !/^https:\/\//.test(auth.registrationUrl ?? ''))
+  fail('openai/mcp-auth.json: client.mode dcr needs an https registrationUrl');
+if (mode === 'provided' && !auth.client?.clientId)
+  fail('openai/mcp-auth.json: client.mode provided needs client.clientId');
 
 // One MCP server, the same URL everywhere
 const url = mcpClaude.mcpServers?.vetkuro?.url;
