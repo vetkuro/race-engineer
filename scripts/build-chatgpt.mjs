@@ -3,6 +3,7 @@
 // - mcp.json gets the OAuth block OpenAI requires (openai/mcp-auth.json). It is kept out of plugin/
 //   because the Claude directory refuses another tool's MCP list that carries OAuth settings.
 // - plugin.json gets publication.release_notes from openai/release-notes.md (or CHANGELOG.md).
+// - plugin.json gets extensions.com.openai.review from openai/review.json (test cases, demo video).
 // - the Claude and Gemini manifests are left out: OpenAI wants exactly one MCP server per package.
 // Usage: node scripts/build-chatgpt.mjs <output.zip>
 
@@ -37,6 +38,8 @@ try {
     ...plugin.extensions['com.openai'].publication,
     release_notes: section.replace(/`/g, '').slice(0, 4000),
   };
+  // Review metadata (test cases, demo video) is read from the ZIP, not typed in the dashboard.
+  plugin.extensions['com.openai'].review = JSON.parse(readFileSync(join(root, 'openai', 'review.json'), 'utf8'));
   writeFileSync(pluginPath, JSON.stringify(plugin, null, 2) + '\n');
 
   // Exactly one MCP server per package: drop the other clients' manifests (the icon stays).
