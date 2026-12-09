@@ -1,7 +1,8 @@
 #!/bin/sh
 # Builds the release files into dist/:
-#   vetkuro-race-engineer-X.Y.Z.plugin     the whole plugin (Claude: add it in claude.ai/customize/plugins);
-#                                          also the ZIP to upload to the ChatGPT/Codex plugin portal
+#   vetkuro-race-engineer-X.Y.Z.plugin     the whole plugin (Claude: add it in claude.ai/customize/plugins)
+#   vetkuro-race-engineer-X.Y.Z-chatgpt.zip
+#                                          the ZIP for the ChatGPT/Codex plugin portal (OAuth block added)
 #   race-engineer-X.Y.Z.zip                the race-engineer skill alone (apps that take a skill ZIP)
 #   vetkuro-setup-X.Y.Z.zip                the setup skill alone
 #   {darwin,linux,win32}.vetkuro-race-engineer.zip
@@ -19,6 +20,8 @@ rm -rf "$out"
 mkdir -p "$out"
 
 (cd plugin && zip -qr "$out/$name-$version.plugin" . -x '*.DS_Store')
+
+node scripts/build-chatgpt.mjs "$out/$name-$version-chatgpt.zip" >/dev/null
 
 for platform in darwin linux win32; do
   cp "$out/$name-$version.plugin" "$out/$platform.$name.zip"

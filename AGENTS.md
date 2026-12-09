@@ -6,17 +6,20 @@ Rules for anyone (person or agent) changing this repository.
 
 Agent Skills for track-day telemetry coaching, packaged for several clients from one source. Everything a client installs lives in `plugin/`; the repository root holds the tooling.
 
-| File                                                    | Read by                                                                         |
-| ------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| `plugin/skills/*/SKILL.md` + `references/`              | Every client (Agent Skills standard)                                            |
-| `plugin/skills/*/agents/openai.yaml`                    | Codex skill picker (display name, short description)                            |
-| `plugin/.claude-plugin/plugin.json`, `plugin/.mcp.json` | Claude Code and Claude apps; Codex and Copilot fall back to them                |
-| `plugin/plugin.json`, `plugin/mcp.json`                 | Agent Plugins 1.0 clients (ChatGPT, Codex, Cursor, Copilot, VS Code)            |
-| `plugin/gemini-extension.json`                          | Gemini CLI, from the `{platform}.vetkuro-race-engineer.zip` release archives    |
-| `plugin/README.md`                                      | The Claude directory listing text                                               |
-| `.claude-plugin/marketplace.json`                       | The `vetkuro` marketplace (Claude Code, Codex, Copilot), pointing at `./plugin` |
+| File                                                    | Read by                                                                                                      |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `plugin/skills/*/SKILL.md` + `references/`              | Every client (Agent Skills standard)                                                                         |
+| `plugin/skills/*/agents/openai.yaml`                    | Codex skill picker (display name, short description)                                                         |
+| `plugin/.claude-plugin/plugin.json`, `plugin/.mcp.json` | Claude Code and Claude apps; Codex and Copilot fall back to them                                             |
+| `plugin/plugin.json`, `plugin/mcp.json`                 | Agent Plugins 1.0 clients (ChatGPT, Codex, Cursor, Copilot, VS Code)                                         |
+| `plugin/gemini-extension.json`                          | Gemini CLI, from the `{platform}.vetkuro-race-engineer.zip` release archives                                 |
+| `plugin/README.md`                                      | The Claude directory listing text                                                                            |
+| `.claude-plugin/marketplace.json`                       | The `vetkuro` marketplace (Claude Code, Codex, Copilot), pointing at `./plugin`                              |
+| `openai/mcp-auth.json`, `openai/release-notes.md`       | Added to the ChatGPT/Codex package by `scripts/build-chatgpt.mjs` (OAuth block, driver-facing release notes) |
 
 Why the split: the Claude directory scans only the plugin folder, and from an organisation that isn't Verified it refuses anything but Markdown, text, JSON, YAML, images and LICENSE, and refuses CLAUDE.md and AGENTS.md. Scripts, CI and editor config therefore stay outside `plugin/`; `scripts/check.mjs` enforces the allow-list.
+
+The ChatGPT/Codex directory needs the opposite for one file: OAuth settings in `mcp.json` and exactly one MCP server in the package. `plugin/mcp.json` stays a plain URL; `scripts/build-chatgpt.mjs` builds `vetkuro-race-engineer-X.Y.Z-chatgpt.zip` from `plugin/` with `openai/mcp-auth.json` added, the Claude and Gemini manifests left out, and `publication.release_notes` from `openai/release-notes.md`. Add a section there for every version you submit to OpenAI.
 
 The skills are the product; the manifests only package them. Never let a manifest say something the skills don't.
 
