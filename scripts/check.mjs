@@ -80,6 +80,47 @@ if (mode === 'dcr' && !/^https:\/\//.test(auth.registrationUrl ?? ''))
 if (mode === 'provided' && !auth.client?.clientId)
   fail('openai/mcp-auth.json: client.mode provided needs client.clientId');
 
+// Review metadata for the ChatGPT/Codex package (openai/review.json): exactly five positive and three
+// negative cases for an MCP review; reviewer access goes in the dashboard, never in the ZIP.
+const review = json('openai/review.json', root);
+const positive = review.test_cases?.positive ?? [];
+const negative = review.test_cases?.negative ?? [];
+if (positive.length !== 5)
+  fail(`openai/review.json: ${positive.length} positive test cases (OpenAI requires exactly 5)`);
+if (negative.length !== 3)
+  fail(`openai/review.json: ${negative.length} negative test cases (OpenAI requires exactly 3)`);
+positive.forEach((c, i) => {
+  for (const k of ['description', 'prompt', 'tools_triggered', 'expected_behavior'])
+    if (typeof c[k] !== 'string' || !c[k].trim()) fail(`openai/review.json: positive[${i}].${k} is required`);
+});
+negative.forEach((c, i) => {
+  for (const k of ['description', 'prompt'])
+    if (typeof c[k] !== 'string' || !c[k].trim()) fail(`openai/review.json: negative[${i}].${k} is required`);
+});
+for (const k of ['test_credentials', 'reviewer_instructions'])
+  if (k in review) fail(`openai/review.json: ${k} is rejected by OpenAI; enter reviewer access in the dashboard`);
+if (review.demo_recording_url !== undefined && !/^https:\/\//.test(review.demo_recording_url))
+  fail('openai/review.json: demo_recording_url must be an https URL');
+const tools = new Set([
+  'list_sessions',
+  'get_session',
+  'get_driver_stats',
+  'compare_laps',
+  'get_lap_telemetry',
+  'get_lap_stats',
+  'search_tracks',
+  'get_track',
+  'get_layout_leaderboard',
+  'get_layout_sectors',
+]);
+positive.forEach((c, i) => {
+  for (const t of (c.tools_triggered ?? '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean))
+    if (!tools.has(t)) fail(`openai/review.json: positive[${i}] names an unknown tool "${t}"`);
+});
+
 // One MCP server, the same URL everywhere
 const url = mcpClaude.mcpServers?.vetkuro?.url;
 if (url !== 'https://mcp.vetkuro.com/mcp') fail(`.mcp.json: unexpected url ${url}`);

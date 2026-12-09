@@ -2,6 +2,10 @@
 
 All notable changes to this project. Versions follow [Semantic Versioning](https://semver.org); the version is the same in every manifest and skill (`node scripts/set-version.mjs X.Y.Z`).
 
+## 0.7.5
+
+- ChatGPT/Codex package: review test cases (five positive, three negative) in `extensions.com.openai.review`, from `openai/review.json`. OpenAI reads them from the ZIP; the dashboard can't take them. `scripts/check.mjs` enforces the counts, the required fields and the tool names.
+
 ## 0.7.4
 
 - ChatGPT/Codex package: `vetkuro-race-engineer-X.Y.Z-chatgpt.zip` in each release, with the OAuth settings OpenAI requires in `mcp.json` (kept out of `plugin/`, where the Claude directory refuses them) and release notes from this changelog.
