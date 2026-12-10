@@ -3,6 +3,8 @@
 
 # Vetkuro Race Engineer
 
+[![skills.sh](https://skills.sh/b/vetkuro/race-engineer)](https://skills.sh/vetkuro/race-engineer)
+
 A race engineer and driving coach for your AI assistant. Give it your track-day data and it tells you where the time goes, why, and what to try next session: 1-3 concrete, testable changes, explained in plain language and adapted to your level, from first track day to experienced racer.
 
 It is a set of open [Agent Skills](https://agentskills.io), so it runs in Claude, ChatGPT and Codex, Gemini, GitHub Copilot, Cursor and any other agent that reads `SKILL.md`. It works with any data: your [Vetkuro](https://vetkuro.com) sessions through the Vetkuro connector, files exported from other lap timers and loggers (RaceChrono, AiM, MoTeC, VBOX, CSV), or just a list of lap times.
