@@ -14,6 +14,7 @@ Agent Skills for track-day telemetry coaching, packaged for several clients from
 | `plugin/plugin.json`, `plugin/mcp.json`                                 | Agent Plugins 1.0 clients (ChatGPT, Codex, Cursor, Copilot, VS Code)                                                            |
 | `plugin/gemini-extension.json`                                          | Gemini CLI, from the `{platform}.vetkuro-race-engineer.zip` release archives                                                    |
 | `plugin/README.md`                                                      | The Claude directory listing text                                                                                               |
+| `skills.sh.json`                                                        | `npx skills` (skills.sh), which doesn't look in `plugin/skills` on its own                                                      |
 | `.claude-plugin/marketplace.json`                                       | The `vetkuro` marketplace (Claude Code, Codex, Copilot), pointing at `./plugin`                                                 |
 | `openai/mcp-auth.json`, `openai/release-notes.md`, `openai/review.json` | Added to the ChatGPT/Codex package by `scripts/build-chatgpt.mjs` (OAuth block, driver-facing release notes, review test cases) |
 
@@ -49,6 +50,16 @@ claude plugin validate plugin --profile directory  # if Claude Code is installed
 ```
 
 All three run in CI (`.github/workflows/check.yml`), with a test build of the release files. A weekly job checks the links in the Markdown files and opens an issue when one breaks.
+
+There is no `package.json` and no test suite: `scripts/check.mjs` (no dependencies) is the test. `sh scripts/build.sh` builds the release files into `dist/` locally; `node scripts/build-chatgpt.mjs out.zip` builds the ChatGPT/Codex package alone. Prettier skips `plugin/skills/**/*.md` (`.prettierignore`), so format those by hand.
+
+## Things that change together
+
+`scripts/check.mjs` fails when these drift apart:
+
+- **Version**: `plugin/.claude-plugin/plugin.json`, `plugin/plugin.json`, `plugin/gemini-extension.json` and `metadata.version` in every `SKILL.md`, plus a `## X.Y.Z` section in `CHANGELOG.md` (the check fails between `set-version.mjs` and that entry).
+- **Connector URL** (`https://mcp.vetkuro.com/mcp`): `plugin/.mcp.json` (`type: http`), `plugin/mcp.json` (`type: streamable-http`), `plugin/gemini-extension.json` (`httpUrl`); none of them may carry OAuth or `${...}`.
+- **Vetkuro tool names**: when the server (api-huma `internal/mcp`) adds or renames a tool, update `references/source-vetkuro.md`, the `tools` set in `scripts/check.mjs` and `tools_triggered` in `openai/review.json` (exactly five positive and three negative cases).
 
 ## Directory constraints (Claude, ChatGPT)
 
