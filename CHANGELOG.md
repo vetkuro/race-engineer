@@ -2,6 +2,10 @@
 
 All notable changes to this project. Versions follow [Semantic Versioning](https://semver.org); the version is the same in every manifest and skill (`node scripts/set-version.mjs X.Y.Z`).
 
+## 0.7.6
+
+- The icon is no longer in `plugin/`: the Claude directory's automatic check refuses any image a live version doesn't already have, and the plugin has no live version. It moved to `assets/vetkuro-icon.png`; the directory listing icon is uploaded in the dashboard, and the ChatGPT/Codex package still carries it (`interface.composerIcon`, `logo`). `scripts/check.mjs` now refuses images in `plugin/`.
+
 ## 0.7.5
 
 - ChatGPT/Codex package: review test cases (five positive, three negative) in `extensions.com.openai.review`, from `openai/review.json`. OpenAI reads them from the ZIP; the dashboard can't take them. `scripts/check.mjs` enforces the counts, the required fields and the tool names.

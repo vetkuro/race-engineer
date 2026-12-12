@@ -4,10 +4,12 @@
 //   because the Claude directory refuses another tool's MCP list that carries OAuth settings.
 // - plugin.json gets publication.release_notes from openai/release-notes.md (or CHANGELOG.md).
 // - plugin.json gets extensions.com.openai.review from openai/review.json (test cases, demo video).
+// - the icon (assets/vetkuro-icon.png) is added as interface.composerIcon and logo. It stays out of
+//   plugin/: the Claude directory refuses any image in a plugin that has no live version yet.
 // - the Claude and Gemini manifests are left out: OpenAI wants exactly one MCP server per package.
 // Usage: node scripts/build-chatgpt.mjs <output.zip>
 
-import { cpSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { copyFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -38,11 +40,17 @@ try {
     ...plugin.extensions['com.openai'].publication,
     release_notes: section.replace(/`/g, '').slice(0, 4000),
   };
+  mkdirSync(join(dir, 'assets'), { recursive: true });
+  copyFileSync(join(root, 'assets', 'vetkuro-icon.png'), join(dir, 'assets', 'icon.png'));
+  Object.assign(plugin.extensions['com.openai'].interface, {
+    composerIcon: './assets/icon.png',
+    logo: './assets/icon.png',
+  });
   // Review metadata (test cases, demo video) is read from the ZIP, not typed in the dashboard.
   plugin.extensions['com.openai'].review = JSON.parse(readFileSync(join(root, 'openai', 'review.json'), 'utf8'));
   writeFileSync(pluginPath, JSON.stringify(plugin, null, 2) + '\n');
 
-  // Exactly one MCP server per package: drop the other clients' manifests (the icon stays).
+  // Exactly one MCP server per package: drop the other clients' manifests.
   for (const f of ['.mcp.json', '.claude-plugin/plugin.json', 'gemini-extension.json'])
     rmSync(join(dir, f), { force: true });
 
