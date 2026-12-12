@@ -18,9 +18,9 @@ Agent Skills for track-day telemetry coaching, packaged for several clients from
 | `.claude-plugin/marketplace.json`                                       | The `vetkuro` marketplace (Claude Code, Codex, Copilot), pointing at `./plugin`                                                 |
 | `openai/mcp-auth.json`, `openai/release-notes.md`, `openai/review.json` | Added to the ChatGPT/Codex package by `scripts/build-chatgpt.mjs` (OAuth block, driver-facing release notes, review test cases) |
 
-Why the split: the Claude directory scans only the plugin folder, and from an organisation that isn't Verified it refuses anything but Markdown, text, JSON, YAML, images and LICENSE, and refuses CLAUDE.md and AGENTS.md. Scripts, CI and editor config therefore stay outside `plugin/`; `scripts/check.mjs` enforces the allow-list.
+Why the split: the Claude directory scans only the plugin folder, and from an organisation that isn't Verified it refuses anything but Markdown, text, JSON, YAML, images and LICENSE (and holds back any image for a person until a version is live, so `plugin/` has none), and refuses CLAUDE.md and AGENTS.md. Scripts, CI and editor config therefore stay outside `plugin/`; `scripts/check.mjs` enforces the allow-list.
 
-The ChatGPT/Codex directory needs the opposite for one file: OAuth settings in `mcp.json` and exactly one MCP server in the package. `plugin/mcp.json` stays a plain URL; `scripts/build-chatgpt.mjs` builds `vetkuro-race-engineer-X.Y.Z-chatgpt.zip` from `plugin/` with `openai/mcp-auth.json` added, the Claude and Gemini manifests left out, `publication.release_notes` from `openai/release-notes.md` and `review` (test cases, demo video) from `openai/review.json`. Add a section there for every version you submit to OpenAI.
+The ChatGPT/Codex directory needs the opposite for one file: OAuth settings in `mcp.json` and exactly one MCP server in the package. `plugin/mcp.json` stays a plain URL; `scripts/build-chatgpt.mjs` builds `vetkuro-race-engineer-X.Y.Z-chatgpt.zip` from `plugin/` with `openai/mcp-auth.json` added, the icon from `assets/` added, the Claude and Gemini manifests left out, `publication.release_notes` from `openai/release-notes.md` and `review` (test cases, demo video) from `openai/review.json`. Add a section there for every version you submit to OpenAI.
 
 The skills are the product; the manifests only package them. Never let a manifest say something the skills don't.
 
@@ -63,7 +63,7 @@ There is no `package.json` and no test suite: `scripts/check.mjs` (no dependenci
 
 ## Directory constraints (Claude, ChatGPT)
 
-- In `plugin/`: only Markdown, text, JSON, YAML, PNG/JPEG/GIF/WebP/ICO images and LICENSE (no SVG, scripts, dotfiles other than `.claude-plugin/` and `.mcp.json`, CLAUDE.md or AGENTS.md).
+- In `plugin/`: only Markdown, text, JSON, YAML and LICENSE (no images: the directory's automatic check refuses any image a live version doesn't already have; the listing icon is uploaded in the directory dashboard, and `scripts/build-chatgpt.mjs` adds `assets/vetkuro-icon.png` to the ChatGPT package; no SVG, scripts, dotfiles other than `.claude-plugin/` and `.mcp.json`, CLAUDE.md or AGENTS.md).
 - No `.DS_Store`, `Thumbs.db`, `desktop.ini`, `__MACOSX`; no symlinks, submodules or Git LFS.
 - Every file in `plugin/` under 256 KiB.
 - No `export-ignore`, `export-subst` or `filter` in `.gitattributes`.

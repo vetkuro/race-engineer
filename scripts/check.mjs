@@ -179,9 +179,12 @@ const changelog = readFileSync(join(root, 'CHANGELOG.md'), 'utf8');
 if (!changelog.includes(`## ${version}`)) fail(`CHANGELOG.md: no "## ${version}" section`);
 
 // Inside plugin/: only what the Claude directory accepts from organisations that aren't
-// Verified (Markdown, text, JSON, YAML, PNG/JPEG/GIF/WebP/ICO images, LICENSE), each under
-// 256 KiB, no CLAUDE.md or AGENTS.md. Everything else (scripts, tooling) lives outside plugin/.
-const allowed = /\.(md|txt|json|ya?ml|png|jpe?g|gif|webp|ico)$/i;
+// Verified (Markdown, text, JSON, YAML, LICENSE), each under 256 KiB, no CLAUDE.md or AGENTS.md.
+// No images either: the directory's automatic check refuses any image or font a live version
+// doesn't already have, and the plugin has none live. The listing icon is uploaded in the
+// directory dashboard; the ChatGPT build adds assets/vetkuro-icon.png to its package.
+// Everything else (scripts, tooling, images) lives outside plugin/.
+const allowed = /\.(md|txt|json|ya?ml)$/i;
 const banned = new Set(['.DS_Store', 'Thumbs.db', 'desktop.ini', '__MACOSX']);
 const walk = (d, inPlugin) => {
   for (const e of readdirSync(d)) {
