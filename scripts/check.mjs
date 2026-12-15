@@ -22,10 +22,13 @@ const json = (p, base = plugin) => {
 // Manifests
 const claude = json('.claude-plugin/plugin.json');
 const market = json('.claude-plugin/marketplace.json', root);
-const portable = json('plugin.json');
-const gemini = json('gemini-extension.json');
+// Other clients' manifests live outside plugin/ (the Claude directory's policy refuses web addresses
+// and settings-file names in a plugin's text); the release build adds them to each package.
+const clients = join(root, 'clients');
+const portable = json('agent-plugins/plugin.json', clients);
+const gemini = json('gemini/gemini-extension.json', clients);
 const mcpClaude = json('.mcp.json');
-const mcpPortable = json('mcp.json');
+const mcpPortable = json('agent-plugins/mcp.json', clients);
 
 const name = claude.name;
 const version = claude.version;
@@ -138,6 +141,68 @@ for (const [file, servers] of [
     fail(`plugin/${file}: no auth/oauth or \${...} in MCP entries (the Claude directory refuses them)`);
 }
 if (gemini.mcpServers?.vetkuro?.httpUrl !== url) fail('gemini-extension.json: httpUrl differs from .mcp.json');
+
+// The Claude directory's policy ("Commands or web addresses in the plugin's text") matches words:
+// install and shell commands, package manager names, variables, settings-file names, web addresses,
+// bare domains and e-mail addresses. They may stay only in the top-level README, the LICENSE and the
+// link fields of .claude-plugin/plugin.json and .mcp.json, and the README must not name those files.
+const linkFields = new Set([
+  'homepage',
+  'repository',
+  'url',
+  'privacyPolicyUrl',
+  'termsOfServiceUrl',
+  'supportUrl',
+  'documentationUrl',
+]);
+const policy = [
+  [/https?:\/\/|\bwww\./i, 'a web address'],
+  [/\b[a-z0-9-]+(\.[a-z0-9-]+)*\.(com|org|net|io|dev|app|ai|pl|eu|co)\b/i, 'a domain'],
+  [/[\w.+-]+@[\w-]+\.[\w.]+/, 'an e-mail address'],
+  [/\b(npm|npx|pnpm|yarn|bunx|pip|pipx|uvx|brew|curl|wget)\b/, 'a package manager or download command'],
+  [/\$\{?[A-Za-z_][\w.]*\}?/, 'a variable'],
+  [/&#\d+;|&#x[0-9a-f]+;/i, 'a character code'],
+  [/(^|[\s`(])--[a-z][\w-]+/m, 'a command-line option'],
+  [
+    /\.mcp\.json|\bmcp\.json|plugin\.json|marketplace\.json|gemini-extension\.json|settings(\.local)?\.json|\bCLAUDE\.md|\bAGENTS\.md/,
+    'a settings or manifest file name',
+  ],
+  [/\b(SessionStart|UserPromptSubmit|PreToolUse|PostToolUse|allowedTools)\b/, 'a hook or option name'],
+];
+const scanText = (rel, text) => {
+  for (const [re, what] of policy) {
+    const m = text.match(re);
+    if (m)
+      fail(
+        `plugin/${rel}: ${what} ("${m[0].trim()}"); the Claude directory refuses it outside the top-level README and link fields`,
+      );
+  }
+};
+const scanJson = (rel, value, key = '') => {
+  if (typeof value === 'string') {
+    if (!linkFields.has(key)) scanText(`${rel} ${key}`.trim(), value);
+  } else if (value && typeof value === 'object')
+    for (const [k, v] of Object.entries(value)) scanJson(rel, v, Array.isArray(value) ? key : k);
+};
+scanJson('.claude-plugin/plugin.json', claude);
+scanJson('.mcp.json', mcpClaude);
+{
+  const readme = readFileSync(join(plugin, 'README.md'), 'utf8');
+  const named = readme.match(
+    /\.mcp\.json|plugin\.json|\bmcp\.json|gemini-extension\.json|settings(\.local)?\.json|\bCLAUDE\.md/,
+  );
+  if (named) fail(`plugin/README.md names "${named[0]}"; the directory then refuses the web addresses in it`);
+  const opt = readme.match(/(^|[\s`])--[a-z][\w-]+/m);
+  if (opt) fail(`plugin/README.md: a command-line option ("${opt[0].trim()}")`);
+}
+const walkText = (d) => {
+  for (const e of readdirSync(d)) {
+    const p = join(d, e);
+    if (statSync(p).isDirectory()) walkText(p);
+    else if (/\.(md|txt|ya?ml)$/i.test(e)) scanText(relative(plugin, p), readFileSync(p, 'utf8'));
+  }
+};
+walkText(join(plugin, 'skills'));
 
 // Skills
 const skillsDir = join(plugin, 'skills');

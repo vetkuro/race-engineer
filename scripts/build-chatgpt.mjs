@@ -6,7 +6,8 @@
 // - plugin.json gets extensions.com.openai.review from openai/review.json (test cases, demo video).
 // - the icon (assets/vetkuro-icon.png) is added as interface.composerIcon and logo. It stays out of
 //   plugin/: the Claude directory refuses any image in a plugin that has no live version yet.
-// - the Claude and Gemini manifests are left out: OpenAI wants exactly one MCP server per package.
+// - plugin.json and mcp.json come from clients/agent-plugins; the Claude manifests are left out:
+//   OpenAI wants exactly one MCP server per package.
 // Usage: node scripts/build-chatgpt.mjs <output.zip>
 
 import { copyFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
@@ -23,6 +24,8 @@ const root = new URL('..', import.meta.url).pathname;
 const dir = mkdtempSync(join(tmpdir(), 'chatgpt-'));
 try {
   cpSync(join(root, 'plugin'), dir, { recursive: true });
+  // The Agent Plugins manifests live outside plugin/ (see clients/README.md).
+  cpSync(join(root, 'clients', 'agent-plugins'), dir, { recursive: true });
 
   const mcpPath = join(dir, 'mcp.json');
   const mcp = JSON.parse(readFileSync(mcpPath, 'utf8'));
@@ -51,8 +54,7 @@ try {
   writeFileSync(pluginPath, JSON.stringify(plugin, null, 2) + '\n');
 
   // Exactly one MCP server per package: drop the other clients' manifests.
-  for (const f of ['.mcp.json', '.claude-plugin/plugin.json', 'gemini-extension.json'])
-    rmSync(join(dir, f), { force: true });
+  for (const f of ['.mcp.json', '.claude-plugin/plugin.json']) rmSync(join(dir, f), { force: true });
 
   rmSync(out, { force: true });
   execFileSync('zip', ['-qr', out, '.', '-x', '*.DS_Store'], { cwd: dir, stdio: 'inherit' });

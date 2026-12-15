@@ -61,4 +61,4 @@ What the grade does not say: the tier describes the trace on the map. Two facts 
 
 ## Analyzer links
 
-After the debrief, point the driver to the Vetkuro analyzer for the interactive view (all channels, video, track map): `https://app.vetkuro.com/drivers/{username}/sessions/{session_id}?analyze=1` opens the driver's analysis of that session (created if it does not exist yet); without `?analyze=1` it opens the session page. `username` = `driver.username` from `list_sessions`. Tell them what to look at there. Never invent other URL patterns.
+After the debrief, point the driver to the Vetkuro analyzer for the interactive view (all channels, video, track map): in the Vetkuro web app, open the session and choose Analyze. Name the session (track, date) so they find it, and tell them what to look at there. Never invent links to it.

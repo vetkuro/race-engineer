@@ -12,7 +12,7 @@ It works with your [Vetkuro](https://vetkuro.com) sessions through the read-only
 
 ## Install
 
-In Claude Code: `/plugin install vetkuro-race-engineer --marketplace vetkuro/race-engineer`. In the Claude apps, add it from the directory. Then sign in to Vetkuro when asked.
+In the Claude apps and Claude Code, add it from the plugin directory, then sign in to Vetkuro when asked. Other AI apps and coding tools: see the repository below.
 
 ## Try it
 
@@ -26,12 +26,11 @@ In Claude Code: `/plugin install vetkuro-race-engineer --marketplace vetkuro/rac
 - The skills are instructions only: they run no code and send nothing anywhere.
 - The only remote service is the Vetkuro connector at `mcp.vetkuro.com`, and only after you sign in. It reads your own sessions, laps and telemetry, sessions other drivers shared with you by name, and public tracks, layouts and leaderboards. It cannot change anything. Heart rate never reaches AI apps.
 - Files you attach are analysed by your AI app like any other attachment; the plugin uploads them nowhere.
-- Links: after a debrief the skill may point you to your own session in the Vetkuro web app (`app.vetkuro.com/drivers/<you>/sessions/<id>`). It opens nothing by itself.
+- Links: after a debrief the skill may point you to your own session in the Vetkuro web app (app.vetkuro.com). It opens nothing by itself.
 - Setup: the `vetkuro-setup` skill tells you how to connect Vetkuro and links to the guides; it changes no settings and runs nothing.
-- Other apps' files: `plugin.json`, `mcp.json` and `gemini-extension.json` are the same plugin for ChatGPT, Codex, Cursor, Copilot and Gemini CLI. They hold only the connector URL above and the links in this README; Claude doesn't read them.
 - Disconnect the app at any time in your Vetkuro account; changing your Vetkuro password disconnects every AI app.
 - Privacy policy: https://vetkuro.com/privacy-policy
-- Connector documentation: https://docs.vetkuro.com/mcp
+- Connector documentation and how to connect each AI app: https://docs.vetkuro.com/mcp
 
 ## More
 
