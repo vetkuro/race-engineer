@@ -19,7 +19,13 @@ out=$(pwd)/dist
 rm -rf "$out"
 mkdir -p "$out"
 
-(cd plugin && zip -qr "$out/$name-$version.plugin" . -x '*.DS_Store')
+# The whole plugin with every client's manifest: plugin/ plus clients/agent-plugins and clients/gemini,
+# which stay outside plugin/ because the Claude directory scans that folder (see clients/README.md).
+stage=$(mktemp -d)
+trap 'rm -rf "$stage"' EXIT
+cp -R plugin/. "$stage/"
+cp clients/agent-plugins/plugin.json clients/agent-plugins/mcp.json clients/gemini/gemini-extension.json "$stage/"
+(cd "$stage" && zip -qr "$out/$name-$version.plugin" . -x '*.DS_Store')
 
 node scripts/build-chatgpt.mjs "$out/$name-$version-chatgpt.zip" >/dev/null
 

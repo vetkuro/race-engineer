@@ -6,21 +6,21 @@ Rules for anyone (person or agent) changing this repository.
 
 Agent Skills for track-day telemetry coaching, packaged for several clients from one source. Everything a client installs lives in `plugin/`; the repository root holds the tooling.
 
-| File                                                                    | Read by                                                                                                                         |
-| ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| `plugin/skills/*/SKILL.md` + `references/`                              | Every client (Agent Skills standard)                                                                                            |
-| `plugin/skills/*/agents/openai.yaml`                                    | Codex skill picker (display name, short description)                                                                            |
-| `plugin/.claude-plugin/plugin.json`, `plugin/.mcp.json`                 | Claude Code and Claude apps; Codex and Copilot fall back to them                                                                |
-| `plugin/plugin.json`, `plugin/mcp.json`                                 | Agent Plugins 1.0 clients (ChatGPT, Codex, Cursor, Copilot, VS Code)                                                            |
-| `plugin/gemini-extension.json`                                          | Gemini CLI, from the `{platform}.vetkuro-race-engineer.zip` release archives                                                    |
-| `plugin/README.md`                                                      | The Claude directory listing text                                                                                               |
-| `skills.sh.json`                                                        | `npx skills` (skills.sh), which doesn't look in `plugin/skills` on its own                                                      |
-| `.claude-plugin/marketplace.json`                                       | The `vetkuro` marketplace (Claude Code, Codex, Copilot), pointing at `./plugin`                                                 |
-| `openai/mcp-auth.json`, `openai/release-notes.md`, `openai/review.json` | Added to the ChatGPT/Codex package by `scripts/build-chatgpt.mjs` (OAuth block, driver-facing release notes, review test cases) |
+| File                                                                    | Read by                                                                                                                                |
+| ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `plugin/skills/*/SKILL.md` + `references/`                              | Every client (Agent Skills standard)                                                                                                   |
+| `plugin/skills/*/agents/openai.yaml`                                    | Codex skill picker (display name, short description)                                                                                   |
+| `plugin/.claude-plugin/plugin.json`, `plugin/.mcp.json`                 | Claude Code and Claude apps; Codex and Copilot fall back to them                                                                       |
+| `clients/agent-plugins/plugin.json`, `clients/agent-plugins/mcp.json`   | Agent Plugins 1.0 clients (ChatGPT, Codex, Cursor, Copilot, VS Code), added by the build to the ChatGPT package and the `.plugin` file |
+| `clients/gemini/gemini-extension.json`                                  | Gemini CLI, added by the build to the `{platform}.vetkuro-race-engineer.zip` release archives                                          |
+| `plugin/README.md`                                                      | The Claude directory listing text                                                                                                      |
+| `skills.sh.json`                                                        | `npx skills` (skills.sh), which doesn't look in `plugin/skills` on its own                                                             |
+| `.claude-plugin/marketplace.json`                                       | The `vetkuro` marketplace (Claude Code, Codex, Copilot), pointing at `./plugin`                                                        |
+| `openai/mcp-auth.json`, `openai/release-notes.md`, `openai/review.json` | Added to the ChatGPT/Codex package by `scripts/build-chatgpt.mjs` (OAuth block, driver-facing release notes, review test cases)        |
 
 Why the split: the Claude directory scans only the plugin folder, and from an organisation that isn't Verified it refuses anything but Markdown, text, JSON, YAML, images and LICENSE (and holds back any image for a person until a version is live, so `plugin/` has none), and refuses CLAUDE.md and AGENTS.md. Scripts, CI and editor config therefore stay outside `plugin/`; `scripts/check.mjs` enforces the allow-list.
 
-The ChatGPT/Codex directory needs the opposite for one file: OAuth settings in `mcp.json` and exactly one MCP server in the package. `plugin/mcp.json` stays a plain URL; `scripts/build-chatgpt.mjs` builds `vetkuro-race-engineer-X.Y.Z-chatgpt.zip` from `plugin/` with `openai/mcp-auth.json` added, the icon from `assets/` added, the Claude and Gemini manifests left out, `publication.release_notes` from `openai/release-notes.md` and `review` (test cases, demo video) from `openai/review.json`. Add a section there for every version you submit to OpenAI.
+The ChatGPT/Codex directory needs the opposite for one file: OAuth settings in `mcp.json` and exactly one MCP server in the package. `clients/agent-plugins/mcp.json` stays a plain URL; `scripts/build-chatgpt.mjs` builds `vetkuro-race-engineer-X.Y.Z-chatgpt.zip` from `plugin/` and `clients/agent-plugins/` with `openai/mcp-auth.json` added, the icon from `assets/` added, the Claude manifests left out, `publication.release_notes` from `openai/release-notes.md` and `review` (test cases, demo video) from `openai/review.json`. Add a section there for every version you submit to OpenAI.
 
 The skills are the product; the manifests only package them. Never let a manifest say something the skills don't.
 
@@ -57,13 +57,14 @@ There is no `package.json` and no test suite: `scripts/check.mjs` (no dependenci
 
 `scripts/check.mjs` fails when these drift apart:
 
-- **Version**: `plugin/.claude-plugin/plugin.json`, `plugin/plugin.json`, `plugin/gemini-extension.json` and `metadata.version` in every `SKILL.md`, plus a `## X.Y.Z` section in `CHANGELOG.md` (the check fails between `set-version.mjs` and that entry).
-- **Connector URL** (`https://mcp.vetkuro.com/mcp`): `plugin/.mcp.json` (`type: http`), `plugin/mcp.json` (`type: streamable-http`), `plugin/gemini-extension.json` (`httpUrl`); none of them may carry OAuth or `${...}`.
+- **Version**: `plugin/.claude-plugin/plugin.json`, `clients/agent-plugins/plugin.json`, `clients/gemini/gemini-extension.json` and `metadata.version` in every `SKILL.md`, plus a `## X.Y.Z` section in `CHANGELOG.md` (the check fails between `set-version.mjs` and that entry).
+- **Connector URL** (`https://mcp.vetkuro.com/mcp`): `plugin/.mcp.json` (`type: http`), `clients/agent-plugins/mcp.json` (`type: streamable-http`), `clients/gemini/gemini-extension.json` (`httpUrl`); none of them may carry OAuth or `${...}`.
 - **Vetkuro tool names**: when the server (api-huma `internal/mcp`) adds or renames a tool, update `references/source-vetkuro.md`, the `tools` set in `scripts/check.mjs` and `tools_triggered` in `openai/review.json` (exactly five positive and three negative cases).
 
 ## Directory constraints (Claude, ChatGPT)
 
 - In `plugin/`: only Markdown, text, JSON, YAML and LICENSE (no images: the directory's automatic check refuses any image a live version doesn't already have; the listing icon is uploaded in the directory dashboard, and `scripts/build-chatgpt.mjs` adds `assets/vetkuro-icon.png` to the ChatGPT package; no SVG, scripts, dotfiles other than `.claude-plugin/` and `.mcp.json`, CLAUDE.md or AGENTS.md).
+- No commands or web addresses in the plugin's text (the directory's "Commands or web addresses in the plugin's text" policy, which matches words): no install or shell commands, package manager names, variables such as `$TOKEN`, command-line options, settings or manifest file names (`.mcp.json`, `plugin.json`, `CLAUDE.md`), web addresses, bare domains or e-mail addresses in skills, references or manifest text. They may stay only in `plugin/README.md`, `LICENSE` and the link fields of `plugin/.claude-plugin/plugin.json` and `plugin/.mcp.json`, and `plugin/README.md` must not name those files. The skills point to "the plugin's README" or "Vetkuro's help pages" instead of a link. Other clients' manifests live in `clients/` for the same reason. `scripts/check.mjs` enforces this.
 - No `.DS_Store`, `Thumbs.db`, `desktop.ini`, `__MACOSX`; no symlinks, submodules or Git LFS.
 - Every file in `plugin/` under 256 KiB.
 - No `export-ignore`, `export-subst` or `filter` in `.gitattributes`.

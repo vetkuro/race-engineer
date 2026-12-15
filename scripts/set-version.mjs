@@ -12,8 +12,12 @@ if (!/^\d+\.\d+\.\d+$/.test(version ?? '')) {
 }
 const root = new URL('..', import.meta.url).pathname;
 
-for (const file of ['.claude-plugin/plugin.json', 'plugin.json', 'gemini-extension.json']) {
-  const p = join(root, 'plugin', file);
+for (const file of [
+  'plugin/.claude-plugin/plugin.json',
+  'clients/agent-plugins/plugin.json',
+  'clients/gemini/gemini-extension.json',
+]) {
+  const p = join(root, file);
   // Replace the top-level "version" in place, so the file keeps its formatting.
   const text = readFileSync(p, 'utf8');
   const next = text.replace(/^(  "version":\s*)"[^"]*"/m, `$1"${version}"`);

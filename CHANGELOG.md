@@ -2,9 +2,14 @@
 
 All notable changes to this project. Versions follow [Semantic Versioning](https://semver.org); the version is the same in every manifest and skill (`node scripts/set-version.mjs X.Y.Z`).
 
-## 0.7.9
+## 0.8.0
 
-- `vetkuro-setup`: plain text only, no code spans and no link fragment (the server URL and tool names were in backticks, the repository link had `#connect-vetkuro`). The Claude directory's automatic policy refused 0.7.8 for this file ("shell command, variable, or character code").
+- Plugin text follows the Claude directory's "Commands or web addresses in the plugin's text" policy, which refused 0.7.8 and earlier versions: no web addresses, domains, setup commands, command-line options, variables or settings-file names in the skills, the references or the manifests' text. They stay only in the plugin's README and the Claude manifests' link fields.
+  - `vetkuro-setup`: no server URL, guide links or code spans; it points to the plugin's README and Vetkuro's help pages.
+  - `race-engineer` (`references/source-vetkuro.md`): the analyzer is named (open the session in the Vetkuro web app, choose Analyze) instead of linked with a URL pattern.
+  - `plugin/README.md`: no install command with options and no manifest file names.
+- The Agent Plugins manifests (`plugin.json`, `mcp.json`) and the Gemini CLI manifest moved from `plugin/` to `clients/`; the release build adds them to the ChatGPT/Codex package, the Gemini CLI archives and the `.plugin` file. Installing from this repository's marketplace in Codex or Copilot keeps working through the Claude manifests.
+- `scripts/check.mjs` enforces the policy.
 
 ## 0.7.8
 
