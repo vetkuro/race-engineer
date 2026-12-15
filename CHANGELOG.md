@@ -2,6 +2,10 @@
 
 All notable changes to this project. Versions follow [Semantic Versioning](https://semver.org); the version is the same in every manifest and skill (`node scripts/set-version.mjs X.Y.Z`).
 
+## 0.7.9
+
+- `vetkuro-setup`: plain text only, no code spans and no link fragment (the server URL and tool names were in backticks, the repository link had `#connect-vetkuro`). The Claude directory's automatic policy refused 0.7.8 for this file ("shell command, variable, or character code").
+
 ## 0.7.8
 
 - `vetkuro-setup`: no setup commands or configuration steps for coding tools in the skill. It gives the steps for chat apps and links to the guides (vetkuro.com/docs/mcp/connect, and the repository README for coding tools and CLIs), and changes no configuration itself. The Claude directory's automatic policy refused 0.7.7 for this file ("settings, credentials, hooks, or agents"). The commands stay in the repository README and `docs/connector.md`.
