@@ -2,6 +2,10 @@
 
 All notable changes to this project. Versions follow [Semantic Versioning](https://semver.org); the version is the same in every manifest and skill (`node scripts/set-version.mjs X.Y.Z`).
 
+## 0.7.7
+
+- Listing README (`plugin/README.md`), Privacy and data: discloses the link to the driver's session page in the Vetkuro web app, the setup commands `vetkuro-setup` shows for other agents (it runs none), and what the other apps' manifests in the folder hold.
+
 ## 0.7.6
 
 - The icon is no longer in `plugin/`: the Claude directory's automatic check refuses any image a live version doesn't already have, and the plugin has no live version. It moved to `assets/vetkuro-icon.png`; the directory listing icon is uploaded in the dashboard, and the ChatGPT/Codex package still carries it (`interface.composerIcon`, `logo`). `scripts/check.mjs` now refuses images in `plugin/`.

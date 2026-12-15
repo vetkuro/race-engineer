@@ -26,6 +26,9 @@ In Claude Code: `/plugin install vetkuro-race-engineer --marketplace vetkuro/rac
 - The skills are instructions only: they run no code and send nothing anywhere.
 - The only remote service is the Vetkuro connector at `mcp.vetkuro.com`, and only after you sign in. It reads your own sessions, laps and telemetry, sessions other drivers shared with you by name, and public tracks, layouts and leaderboards. It cannot change anything. Heart rate never reaches AI apps.
 - Files you attach are analysed by your AI app like any other attachment; the plugin uploads them nowhere.
+- Links: after a debrief the skill may point you to your own session in the Vetkuro web app (`app.vetkuro.com/drivers/<you>/sessions/<id>`). It opens nothing by itself.
+- Commands: the `vetkuro-setup` skill shows the command each other AI agent documents for adding a remote MCP server (Claude Code, Codex, Gemini CLI). It shows them to you and runs none of them.
+- Other apps' files: `plugin.json`, `mcp.json` and `gemini-extension.json` are the same plugin for ChatGPT, Codex, Cursor, Copilot and Gemini CLI. They hold only the connector URL above and the links in this README; Claude doesn't read them.
 - Disconnect the app at any time in your Vetkuro account; changing your Vetkuro password disconnects every AI app.
 - Privacy policy: https://vetkuro.com/privacy-policy
 - Connector documentation: https://docs.vetkuro.com/mcp
