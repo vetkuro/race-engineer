@@ -26,6 +26,7 @@ try {
   cpSync(join(root, 'plugin'), dir, { recursive: true });
   // The Agent Plugins manifests live outside plugin/ (see clients/README.md).
   cpSync(join(root, 'clients', 'agent-plugins'), dir, { recursive: true });
+  cpSync(join(root, 'clients', 'skills'), join(dir, 'skills'), { recursive: true });
 
   const mcpPath = join(dir, 'mcp.json');
   const mcp = JSON.parse(readFileSync(mcpPath, 'utf8'));

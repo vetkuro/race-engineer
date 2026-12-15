@@ -1,1 +1,1 @@
-{ "paths": ["./plugin/skills"] }
+{ "paths": ["./plugin/skills", "./clients/skills"] }

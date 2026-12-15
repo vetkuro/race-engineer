@@ -25,6 +25,7 @@ stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 cp -R plugin/. "$stage/"
 cp clients/agent-plugins/plugin.json clients/agent-plugins/mcp.json clients/gemini/gemini-extension.json "$stage/"
+cp -R clients/skills/. "$stage/skills/"
 (cd "$stage" && zip -qr "$out/$name-$version.plugin" . -x '*.DS_Store')
 
 node scripts/build-chatgpt.mjs "$out/$name-$version-chatgpt.zip" >/dev/null
@@ -33,9 +34,9 @@ for platform in darwin linux win32; do
   cp "$out/$name-$version.plugin" "$out/$platform.$name.zip"
 done
 
-for skill in plugin/skills/*/; do
+for skill in "$stage"/skills/*/; do
   skill=$(basename "$skill")
-  (cd plugin/skills && zip -qr "$out/$skill-$version.zip" "$skill" -x '*.DS_Store')
+  (cd "$stage/skills" && zip -qr "$out/$skill-$version.zip" "$skill" -x '*.DS_Store')
 done
 
 ls -l "$out"

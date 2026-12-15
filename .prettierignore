@@ -4,3 +4,4 @@ LICENSE
 NOTICE
 dist/
 assets/
+clients/skills/**/*.md

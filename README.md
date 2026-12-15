@@ -149,7 +149,7 @@ The connector is optional: without it the skill works on files you attach and on
 
 Full documentation: [docs.vetkuro.com/mcp](https://docs.vetkuro.com/mcp) (connecting each assistant, tools, security and data access, troubleshooting).
 
-Installed as a plugin or extension, the connector is already declared; you only sign in. The `vetkuro-setup` skill walks you through it in any app: ask "connect my Vetkuro account".
+Installed as a plugin or extension, the connector is already declared; you only sign in. The `vetkuro-setup` skill walks you through it in ChatGPT, Codex, Gemini CLI and with `npx skills` (in Claude, the plugin's connector asks you to sign in): ask "connect my Vetkuro account".
 
 ## Try it
 
@@ -171,7 +171,7 @@ Everything an app installs lives in [`plugin/`](plugin); the rest of the reposit
 | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`plugin/skills/race-engineer`](plugin/skills/race-engineer/SKILL.md)              | The coach: analysis loop, reading the driver's level, debrief format, charts                                                                                                 |
 | [`plugin/skills/race-engineer/references`](plugin/skills/race-engineer/references) | Coaching language, analysis method, driver technique, car engineering, data quality, track-day planning, and one adapter per data source (Vetkuro connector, exported files) |
-| [`plugin/skills/vetkuro-setup`](plugin/skills/vetkuro-setup/SKILL.md)              | Connects your app or agent to Vetkuro and checks it works                                                                                                                    |
+| [`clients/skills/vetkuro-setup`](clients/skills/vetkuro-setup/SKILL.md)            | Connects your app or agent to Vetkuro and checks it works (every package except the Claude directory's)                                                                      |
 | `plugin/.claude-plugin/plugin.json`, `plugin/.mcp.json`                            | Claude plugin manifest and connector (also read by Codex and Copilot)                                                                                                        |
 | `clients/agent-plugins/plugin.json`, `clients/agent-plugins/mcp.json`              | [Agent Plugins 1.0](https://agent-plugins.org) manifests (ChatGPT, Codex and other clients), added to the release packages                                                   |
 | `clients/gemini/gemini-extension.json`                                             | Gemini CLI extension manifest, added to the release archives Gemini CLI installs from                                                                                        |
