@@ -8,4 +8,6 @@ The same plugin for clients other than Claude. These files are kept out of `plug
 | `agent-plugins/mcp.json`       | the same clients                                                     | the same packages                                                                          |
 | `gemini/gemini-extension.json` | Gemini CLI                                                           | the `{platform}.vetkuro-race-engineer.zip` release archives and the `.plugin` release file |
 
+| `skills/vetkuro-setup` | every client except the Claude directory (the setup steps are what its policy refuses: "install steps in plain words") | the ChatGPT/Codex package, the Gemini CLI archives, the `.plugin` file, the setup skill ZIP and `npx skills` |
+
 Installing from this repository's marketplace in Codex or Copilot uses `plugin/.claude-plugin/plugin.json` and `plugin/.mcp.json`.

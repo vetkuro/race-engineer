@@ -215,39 +215,41 @@ const walkText = (d) => {
 walkText(plugin);
 
 // Skills
-const skillsDir = join(plugin, 'skills');
-for (const dir of readdirSync(skillsDir)) {
-  const file = join(skillsDir, dir, 'SKILL.md');
-  if (!existsSync(file)) {
-    fail(`skills/${dir}: no SKILL.md`);
-    continue;
+// plugin/skills ships everywhere; clients/skills (vetkuro-setup) only outside the Claude directory,
+// whose policy refuses setup steps in a plugin's text (see clients/README.md).
+for (const skillsDir of [join(plugin, 'skills'), join(clients, 'skills')])
+  for (const dir of readdirSync(skillsDir)) {
+    const file = join(skillsDir, dir, 'SKILL.md');
+    if (!existsSync(file)) {
+      fail(`skills/${dir}: no SKILL.md`);
+      continue;
+    }
+    const text = readFileSync(file, 'utf8');
+    const fm = text.match(/^---\n([\s\S]*?)\n---\n/);
+    if (!fm) {
+      fail(`skills/${dir}/SKILL.md: no frontmatter`);
+      continue;
+    }
+    const head = fm[1];
+    const skillName = head.match(/^name:\s*(.+)$/m)?.[1].trim();
+    if (skillName !== dir) fail(`skills/${dir}/SKILL.md: name "${skillName}" != folder name`);
+    const desc =
+      head
+        .match(/^description:\s*>?\s*\n?([\s\S]*?)(?=^\w[\w-]*:|$(?![\s\S]))/m)?.[1]
+        .replace(/\s+/g, ' ')
+        .trim() ?? '';
+    if (!desc) fail(`skills/${dir}/SKILL.md: empty description`);
+    if (desc.length > 1024) fail(`skills/${dir}/SKILL.md: description is ${desc.length} characters (max 1024)`);
+    if (/<[a-zA-Z/][^>]*>/.test(desc)) fail(`skills/${dir}/SKILL.md: description contains an XML-like tag`);
+    const sv = head.match(/^\s+version:\s*"?([^"\n]+)"?$/m)?.[1];
+    if (sv !== version) fail(`skills/${dir}/SKILL.md: metadata.version "${sv}" != "${version}"`);
+    const words = text.slice(fm[0].length).split(/\s+/).filter(Boolean).length;
+    if (words > 5000)
+      fail(`skills/${dir}/SKILL.md: ${words} words; keep the body under 5000 and move detail to references/`);
+    for (const ref of text.matchAll(/`(references\/[\w.-]+\.md)`/g)) {
+      if (!existsSync(join(skillsDir, dir, ref[1]))) fail(`skills/${dir}/SKILL.md: missing ${ref[1]}`);
+    }
   }
-  const text = readFileSync(file, 'utf8');
-  const fm = text.match(/^---\n([\s\S]*?)\n---\n/);
-  if (!fm) {
-    fail(`skills/${dir}/SKILL.md: no frontmatter`);
-    continue;
-  }
-  const head = fm[1];
-  const skillName = head.match(/^name:\s*(.+)$/m)?.[1].trim();
-  if (skillName !== dir) fail(`skills/${dir}/SKILL.md: name "${skillName}" != folder name`);
-  const desc =
-    head
-      .match(/^description:\s*>?\s*\n?([\s\S]*?)(?=^\w[\w-]*:|$(?![\s\S]))/m)?.[1]
-      .replace(/\s+/g, ' ')
-      .trim() ?? '';
-  if (!desc) fail(`skills/${dir}/SKILL.md: empty description`);
-  if (desc.length > 1024) fail(`skills/${dir}/SKILL.md: description is ${desc.length} characters (max 1024)`);
-  if (/<[a-zA-Z/][^>]*>/.test(desc)) fail(`skills/${dir}/SKILL.md: description contains an XML-like tag`);
-  const sv = head.match(/^\s+version:\s*"?([^"\n]+)"?$/m)?.[1];
-  if (sv !== version) fail(`skills/${dir}/SKILL.md: metadata.version "${sv}" != "${version}"`);
-  const words = text.slice(fm[0].length).split(/\s+/).filter(Boolean).length;
-  if (words > 5000)
-    fail(`skills/${dir}/SKILL.md: ${words} words; keep the body under 5000 and move detail to references/`);
-  for (const ref of text.matchAll(/`(references\/[\w.-]+\.md)`/g)) {
-    if (!existsSync(join(skillsDir, dir, ref[1]))) fail(`skills/${dir}/SKILL.md: missing ${ref[1]}`);
-  }
-}
 
 // CHANGELOG has this version
 const changelog = readFileSync(join(root, 'CHANGELOG.md'), 'utf8');

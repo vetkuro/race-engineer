@@ -2,6 +2,11 @@
 
 All notable changes to this project. Versions follow [Semantic Versioning](https://semver.org); the version is the same in every manifest and skill (`node scripts/set-version.mjs X.Y.Z`).
 
+## 0.8.1
+
+- `vetkuro-setup` is no longer in the Claude plugin: the Claude directory's policy refuses setup and install steps in plain words, which is what the skill is. In Claude the plugin's connector asks the driver to sign in by itself. The skill moved to `clients/skills/` and still ships in the ChatGPT/Codex package, the Gemini CLI archives, the `.plugin` file, its own ZIP and `npx skills`.
+- `race-engineer`: calls `vetkuro-setup` only when it's available; otherwise says the connector isn't connected and points to the plugin's README.
+
 ## 0.8.0
 
 - Plugin text follows the Claude directory's "Commands or web addresses in the plugin's text" policy, which refused 0.7.8 and earlier versions: no web addresses, domains, setup commands, command-line options, variables or settings-file names in the skills, the references or the manifests' text. They stay only in the plugin's README and the Claude manifests' link fields.

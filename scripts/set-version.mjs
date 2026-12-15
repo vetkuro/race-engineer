@@ -24,8 +24,9 @@ for (const file of [
   if (next === text && JSON.parse(text).version !== version) throw new Error(`${file}: no top-level "version"`);
   writeFileSync(p, next);
 }
-for (const dir of readdirSync(join(root, 'plugin', 'skills'))) {
-  const p = join(root, 'plugin', 'skills', dir, 'SKILL.md');
-  writeFileSync(p, readFileSync(p, 'utf8').replace(/^(\s+version:\s*)"?[^"\n]+"?$/m, `$1"${version}"`));
-}
+for (const base of [join(root, 'plugin', 'skills'), join(root, 'clients', 'skills')])
+  for (const dir of readdirSync(base)) {
+    const p = join(base, dir, 'SKILL.md');
+    writeFileSync(p, readFileSync(p, 'utf8').replace(/^(\s+version:\s*)"?[^"\n]+"?$/m, `$1"${version}"`));
+  }
 console.log(`version set to ${version}`);
