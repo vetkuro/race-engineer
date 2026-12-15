@@ -25,7 +25,7 @@ Look for the Vetkuro tools (`list_sessions`, `get_session`, `compare_laps`, `get
 
 - **Sessions come back:** say it's connected, name the newest session (track, date, best lap) and offer to analyse it. Done.
 - **An empty list:** connected, but the account has no sessions yet. Go to step 4.
-- **An authorisation error (401, "unauthorized", "sign in"):** the sign-in expired or was revoked. Ask the driver to sign in to Vetkuro again in their app (step 3) and try again.
+- **An authorisation error (401, "unauthorized", "sign in"):** the sign-in expired or was revoked. Ask the driver to sign in to Vetkuro again on the existing connection (not to add a new one) and try again.
 
 If the tools are not there, go to step 2.
 
@@ -36,7 +36,8 @@ Work out the host from the tools you have and the conversation; ask only if it's
 ## 3. Connect
 
 - **In Claude:** installing this plugin adds the Vetkuro connector. The driver only signs in to Vetkuro when Claude asks and approves read access.
-- **Anywhere else:** the driver adds Vetkuro as a custom connector (some apps call it an app or connected app) with the server URL above, signs in to Vetkuro in the window that opens and approves read access. Point them to the guide for their app: https://vetkuro.com/docs/mcp/connect. Coding tools and CLIs are covered in the race-engineer repository: https://github.com/vetkuro/race-engineer#connect-vetkuro
+- **This plugin or extension installed in another tool** (Codex, Copilot, Gemini CLI): the server is already declared. The driver only signs in to Vetkuro when the tool asks (its guide shows how); don't add the connector again.
+- **Without the plugin** (skills only, or another chat app): the driver adds Vetkuro as a custom connector (some apps call it an app or connected app) with the server URL above, signs in to Vetkuro in the window that opens and approves read access. Point them to the guide for their app: https://vetkuro.com/docs/mcp/connect. Coding tools and CLIs are covered in the race-engineer repository: https://github.com/vetkuro/race-engineer#connect-vetkuro
 
 Give the driver these steps; don't try to change any configuration yourself.
 
