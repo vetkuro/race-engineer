@@ -195,14 +195,24 @@ scanJson('.mcp.json', mcpClaude);
   const opt = readme.match(/(^|[\s`])--[a-z][\w-]+/m);
   if (opt) fail(`plugin/README.md: a command-line option ("${opt[0].trim()}")`);
 }
+// Every other file in plugin/: the README, LICENSE and the Claude manifests are handled above.
+const handled = new Set(['README.md', 'LICENSE', '.mcp.json', join('.claude-plugin', 'plugin.json')]);
 const walkText = (d) => {
   for (const e of readdirSync(d)) {
     const p = join(d, e);
+    const rel = relative(plugin, p);
     if (statSync(p).isDirectory()) walkText(p);
-    else if (/\.(md|txt|ya?ml)$/i.test(e)) scanText(relative(plugin, p), readFileSync(p, 'utf8'));
+    else if (handled.has(rel)) continue;
+    else if (/\.json$/i.test(e)) {
+      try {
+        scanJson(rel, JSON.parse(readFileSync(p, 'utf8')));
+      } catch (err) {
+        fail(`plugin/${rel}: ${err.message}`);
+      }
+    } else if (/\.(md|txt|ya?ml)$/i.test(e)) scanText(rel, readFileSync(p, 'utf8'));
   }
 };
-walkText(join(plugin, 'skills'));
+walkText(plugin);
 
 // Skills
 const skillsDir = join(plugin, 'skills');
