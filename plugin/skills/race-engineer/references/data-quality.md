@@ -44,7 +44,7 @@ When comparing:
 
 ## OBD quirks
 
-- **Throttle scaling**: OBD "Throttle" on many cars is the throttle-body position, not the pedal, and often does not span 0-100%. For example, a car may read ~11-15% closed and ~85% wide open. Treat the session's maximum as "full throttle" and the idle value as "closed"; do not tell a driver they were "only at 85%". Drive-by-wire cars may also limit throttle opening at low rpm or in some gears.
+- **Throttle scaling**: OBD "Throttle" on many cars is the throttle-body position, not the pedal, and often does not span 0-100%. For example, a car may read ~11-15% closed and ~85% wide open. Use the source's calibrated throttle when it has one; do not tell a driver they were "only at 85%" from a raw reading. The session's highest value is full throttle only when the readings clearly stop there: after a session without full throttle, half throttle would look like full. When and how to scale a raw channel: `analysis-method.md` → Pedal events. Drive-by-wire cars may also limit throttle opening at low rpm or in some gears.
 - **Speed from OBD** is the car's wheel-speed-based speed, often a few percent off the GPS speed and with coarse resolution; prefer GPS for comparisons, use OBD speed vs GPS speed only to spot wheelspin or lock-up hints.
 - **Rpm** at a few Hz cannot show rev-matching quality; at 15-30 Hz it can.
 - Different adapters give different rates, so the same car can have rich data one day and poor data another. Compare data quality before comparing technique between sessions.
