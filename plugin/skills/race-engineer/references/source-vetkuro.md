@@ -19,9 +19,9 @@ All tools are read-only. Sessions: the connected driver's own (private included)
 
 | Type | Examples | Channels | Notes |
 |---|---|---|---|
-| `gps` | vetkuro-gps, racebox-gps, phone GPS | Speed (m/s), Latitude/Longitude, Heading, Altitude, Accuracy, SatelliteCount, SatellitePDOP, SpeedPrecision | Dedicated 18-25 Hz receivers; phone GPS slower and less precise |
+| `gps` | vetkuro-gps, racebox-gps, phone GPS | Speed (m/s), Latitude/Longitude, Heading, Altitude, Accuracy, SatelliteCount, SatellitePDOP, SpeedPrecision | Dedicated 18-25 Hz receivers; a phone's own GPS gives 1 Hz and is less precise |
 | `calculated` | Calculated Channels | LapDistance, LapTime, LongitudinalG, LateralG, CombinedG, ThrottleEstimate, BrakeEstimate, Slope, TurnRadius | Accelerations are usable; ThrottleEstimate/BrakeEstimate are guesses, never evidence |
-| `obd` | OBD adapters | Throttle, Rpm, Speed, EngineLoad, CoolantTemp, IntakeAirTemp, IntakePressure, TimingAdvance, fuel trims | Polled in turn: each channel's real rate differs (under 1 Hz to ~30 Hz) |
+| `obd` | OBD adapters | ThrottleCalibrated (0-100 %, see Throttle below), Throttle and AcceleratorPedal (raw), Rpm, Speed, EngineLoad, CoolantTemp, IntakeAirTemp, IntakePressure, TimingAdvance, fuel trims | Polled in turn: each channel's real rate differs (under 1 Hz to ~30 Hz) |
 | `accelerometer` | vetkuro-imu, phone sensors | Accel and gyro axes; vetkuro-imu also AccelForward/Right/Down, GyroRoll/Pitch/Yaw in car axes | Dedicated IMU ~200+ Hz; phone ~25 Hz, depends on mounting |
 
 CAN data (e.g. through the Vetkuro HUB) can add brake pressure, steering angle, wheel speeds. Check `get_session` devices; never assume a channel is missing without checking.
@@ -39,6 +39,12 @@ What the grade does not say: the tier describes the trace on the map. Two facts 
 - `path_excess`: how much longer the path through the positions is than the distance the GPS speed covered (−0.001 = 0.1 % shorter, fine). Up to ~2 % is a clean dedicated receiver; above ~5 % the positions wander (typical for a phone), so line, apex position and lateral position comparisons are off; above 11 % the lap is graded `degraded` (`GPS_PATH_EXCESS`). Zone times and minimum speeds still hold.
 - Satellites and DOP (`GPS_FEW_SATELLITES`, `GPS_DOP_HIGH`) only flag when the receiver reports its accuracy in metres: with `accuracy_p50_m` well under 1 m they don't change much on their own, but they are where speed steps happen.
 
+**GPS rate.** The grade does not include the rate: a phone at 1 Hz can be graded `good`. Read `gps_rate_hz` on the session (`list_sessions`, `get_session`) or `rate_hz` in a lap's `gps_quality`. Below 5 Hz, compare lap, sector and zone times only, and draw no conclusions about braking points, minimum speeds or the g calculated from that GPS; say so in one line when it limits the answer.
+
+**Throttle.** Read it from `ThrottleCalibrated`: 0 = closed, 100 = fully open, on the range of that session. It is listed on the device that recorded the raw channel (OBD or CAN), not under Calculated Channels; `scaled` in `get_lap_telemetry` and `get_lap_stats` says which raw channel it comes from and where that one is closed and fully open. Raw `Throttle` (the throttle plate) and `AcceleratorPedal` have a different range in every car, so never quote them as how far the driver pressed the pedal. Laps calibrated from the plate and from the pedal differ by 5-8 points on average: don't read such a gap between two sessions as driving.
+- A raw channel is recorded but `ThrottleCalibrated` is missing: the throttle was never clearly fully open in that session, so nobody knows where 100 % is. Compare the raw values with each other only (earlier, later, more, less), give no full-throttle points or percentages, don't scale it yourself, and tell the driver.
+- The raw channel has no samples in the lap either (`missing` names both): throttle use in that lap is unknown.
+
 **Reference.** A faster driver's session shared with the driver (`shared_with_me`), similar car and season preferred. Without one, the driver's own best (their leaderboard entry carries their `session_id`), and the leaderboard and `get_layout_sectors` times as targets (sector by sector). When the driver has no faster reference, suggest asking a faster driver in a similar car to share a session with them in Vetkuro.
 
 **Delta trace.** `get_lap_telemetry` for two laps on one `step_m` grid; each lap returns `time_ms` per point; gap = difference.
@@ -48,9 +54,9 @@ What the grade does not say: the tier describes the trace on the map. Two facts 
 ## Reading `compare_laps`
 
 - First lap = reference; `delta_ms` per zone (+ = slower); `delta_to_apex_ms` = the part before the slowest point (braking and entry), the rest is exit.
-- Read `sources` and `warnings`. Throttle and brake must come from measured channels; if a field is built on `ThrottleEstimate`/`BrakeEstimate` (older server versions), do not use it at all: `full_throttle_at_m`, `full_throttle_pct`, `coasting_pct`, `braking_pct`. Recompute pedal points from the OBD Throttle trace (`analysis-method.md` → Pedal events). Braking start from LongitudinalG.
+- Read `sources` and `warnings`. Throttle and brake come only from measured channels at 5 Hz or more; `sources.throttle` names `ThrottleCalibrated` and the raw channel behind it. Without a usable throttle (too slow, or never clearly fully open) `full_throttle_at_m`, `full_throttle_pct` and `coasting_pct` are left out and a warning says so: don't rebuild them from the raw throttle or from `ThrottleEstimate`. Full throttle here means 90 % or more. Without a brake channel, braking starts where `LongitudinalG` passes 0.3 g of deceleration.
 - Because a zone runs to the next approach, `delta_ms` minus `delta_to_apex_ms` is the exit *and* the following straight: a big exit loss in a zone with a long straight (e.g. 700 m) is the classic "slow exit before a straight". `max_kmh` is the speed at the end of that straight.
-- Usable regardless: zone times and gaps, entry/min/max/exit speeds, `min_at_m`, peak braking and lateral g, within the GPS grade and its warnings (`speed_steps`, see GPS quality above).
+- Usable without pedal data: zone times and gaps and, with the GPS at 5 Hz or more, entry/min/max/exit speeds, `min_at_m`, braking start, peak braking and lateral g, within the GPS grade and its warnings (`speed_steps`, see GPS quality above).
 - Zone `start_m` can differ by 10-20 m between sessions recorded with different devices; zone-relative positions absorb most of it, but braking-point differences under ~10 m across devices are noise unless the traces agree.
 
 ## Reading `get_lap_telemetry`

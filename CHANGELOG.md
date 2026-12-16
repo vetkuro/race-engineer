@@ -2,6 +2,13 @@
 
 All notable changes to this project. Versions follow [Semantic Versioning](https://semver.org); the version is the same in every manifest and skill (`node scripts/set-version.mjs X.Y.Z`).
 
+## 0.8.2
+
+- `race-engineer` reads the throttle from the connector's `ThrottleCalibrated` (0 = closed, 100 = fully open) instead of treating the session's highest reading as full throttle, which made half throttle look like full when the driver never pressed it to the floor. When a session has no calibrated throttle, it compares raw values only with each other and says so.
+- Throttle from exported files is scaled by hand only when the readings clearly stop at an upper value (`references/analysis-method.md` has the test).
+- `race-engineer` checks `gps_rate_hz`: below 5 Hz (a phone's own GPS gives 1) it compares lap, sector and zone times and draws no conclusions about braking points, minimum speeds or g from that GPS.
+- `docs/connector.md` describes the calibrated throttle and the GPS rate.
+
 ## 0.8.1
 
 - `vetkuro-setup` is no longer in the Claude plugin: the Claude directory's policy refuses setup and install steps in plain words, which is what the skill is. In Claude the plugin's connector asks the driver to sign in by itself. The skill moved to `clients/skills/` and still ships in the ChatGPT/Codex package, the Gemini CLI archives, the `.plugin` file, its own ZIP and `npx skills`.

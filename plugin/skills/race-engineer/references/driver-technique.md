@@ -45,13 +45,13 @@ Small stops between corners (no downshift, car already loaded laterally) need a 
 
 ## Mid-corner
 
-- **Coasting** (neither braking nor accelerating) through the middle of a corner usually comes from braking too early or not trusting the lateral grip. A light, steady throttle once the car is turned stabilises it and carries speed. Only claim coasting from OBD Throttle near closed; without OBD, near-zero acceleration could equally be light throttle, so talk about speed instead.
+- **Coasting** (neither braking nor accelerating) through the middle of a corner usually comes from braking too early or not trusting the lateral grip. A light, steady throttle once the car is turned stabilises it and carries speed. Only claim coasting from a measured throttle near closed; without one, near-zero acceleration could equally be light throttle, so talk about speed instead.
 - **Minimum speed** is the clearest single number: compare it with the reference. A few km/h of apex speed is often worth tenths, because it carries along the following straight.
 - **Lateral g vs capability**: the session's sustained peak lateral g (not a single spike) is a rough guide to what the car can do. A corner taken well below it on similar camber and speed has margin. Banked corners, crests and dips change what is possible locally.
 
 ## Exit
 
-- **Throttle application**: once the car is pointed, go to full throttle as early and as decisively as grip allows. In data: the full-throttle point from the OBD Throttle trace later than the reference, a slow ramp or a ramp with a dip; without OBD, a later and flatter rise of speed after the apex.
+- **Throttle application**: once the car is pointed, go to full throttle as early and as decisively as grip allows. In data: the full-throttle point from the measured throttle later than the reference, a slow ramp or a ramp with a dip; without one, a later and flatter rise of speed after the apex.
 - **On-off-on throttle on exit** (a dip after the first application): either the car pushes wide and the driver lifts to tuck the nose in (understeer, typical for FWD), or the rear steps out (oversteer, typical for RWD with too much throttle). In both cases the fix is usually earlier in the corner: a slower entry or a later apex so the car is straighter when the throttle goes down.
 - **Gear choice**: a higher gear than needed in slow corners feels safer but gives less drive. Rpm at the apex compared with the reference shows this.
 - **Shift points**: upshifting well before the engine's best power point on the main straight costs speed. Compare the rpm at shifts with the reference or the engine's known power curve (rpm at full resolution on the main straight).

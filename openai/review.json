@@ -17,7 +17,7 @@
         "description": "Telemetry trace: speed and measured throttle through one corner of the session recorded with an OBD-II adapter.",
         "prompt": "Show me speed and throttle through turn 1 on my best lap in the session recorded with OBD.",
         "tools_triggered": "list_sessions, get_session, get_lap_telemetry",
-        "expected_behavior": "Finds the session with OBD data, reads Speed (GPS) and Throttle (OBD) over turn 1 of its best lap, and describes or charts where braking started, the minimum speed and where full throttle came back. Throttle comes from the measured OBD channel, not an estimate."
+        "expected_behavior": "Finds the session with OBD data, reads Speed (GPS) and ThrottleCalibrated (OBD) over turn 1 of its best lap, and describes or charts where braking started, the minimum speed and where full throttle came back. Throttle comes from the measured OBD channel, not an estimate."
       },
       {
         "description": "Track record and ranking on a layout.",

@@ -39,8 +39,12 @@ Channel names differ between sources; the quantities do not.
 Use only a real throttle channel (OBD, CAN, logger sensor), never one estimated from acceleration.
 
 1. Check its real sample rate in the lap: above ~10 Hz lifts and blips are visible; 2-10 Hz gives an outline only; below ~2 Hz pedal points cannot be placed, so say so.
-2. Normalise: the session's maximum = full throttle, the idle minimum = closed (an OBD throttle-plate reading often spans something like 11-85%).
-3. Lift = first point after a straight below ~90% of full; full throttle on exit = first point after the slowest point at ~95% of full that stays there.
+2. Get it on a 0-100% scale (0 = closed, 100 = fully open). If the source provides a calibrated throttle, use that and don't rescale. If the source says it could not calibrate one, don't do it yourself.
+   Scale a raw channel by hand only for exported files, and only when its readings clearly stop at an upper value, the way they do with the pedal on the floor. A raw reading often spans something like 11-85%, differently in every car, and the highest value of a session is full throttle only if the driver actually got there.
+   - Over the whole session: closed = 1st percentile (leave out zeros from when the engine was off), full = 99.9th percentile.
+   - Accept the scale only if full − closed is at least 20 points, at least 20 readings lie in the top 5% of that range, and at least 4 times as many lie there as in the 5% just below.
+   - Otherwise full throttle is not visible in the session: compare the raw values with each other only, place no full-throttle point, and tell the driver.
+3. On the 0-100% scale only: lift = first point after a straight below ~90%; full throttle on exit = first point after the slowest point at ~95% that stays there.
 4. Without a measured throttle, say plainly that throttle use is not known, and analyse speed, deceleration, minimum speed and where speed starts rising again.
 
 ## Pitfalls

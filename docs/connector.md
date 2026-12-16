@@ -53,11 +53,11 @@ All tools are read-only and idempotent (`readOnlyHint: true`, `destructiveHint: 
 
 ### Sessions and the driver
 
-| Tool               | What it returns                                                                                                                                                                                   | Main inputs                                                            |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `list_sessions`    | The driver's sessions, newest first, or those shared with them: track, layout, vehicle, counted laps, best lap, weather                                                                           | `shared_with_me`, `track_id`, `date_from`, `date_to`, `search`, `page` |
-| `get_session`      | One session with every lap: lap time, whether it counts and why not, delta to the best, sector times, GPS speeds, GPS recording quality; the devices that recorded it with every channel and unit | `session_id`, `channel_descriptions`                                   |
-| `get_driver_stats` | The driver's totals (sessions, tracks, distance, vehicles, events) and one year by month and by track                                                                                             | `year`                                                                 |
+| Tool               | What it returns                                                                                                                                                                                            | Main inputs                                                            |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `list_sessions`    | The driver's sessions, newest first, or those shared with them: track, layout, vehicle, counted laps, best lap, GPS quality and rate (`gps_rate_hz`), weather                                              | `shared_with_me`, `track_id`, `date_from`, `date_to`, `search`, `page` |
+| `get_session`      | One session with every lap: lap time, whether it counts and why not, delta to the best, sector times, GPS speeds, GPS recording quality and rate; the devices that recorded it with every channel and unit | `session_id`, `channel_descriptions`                                   |
+| `get_driver_stats` | The driver's totals (sessions, tracks, distance, vehicles, events) and one year by month and by track                                                                                                      | `year`                                                                 |
 
 ### Analysis and telemetry
 
@@ -68,6 +68,10 @@ All tools are read-only and idempotent (`readOnlyHint: true`, `destructiveHint: 
 | `get_lap_stats`     | Per lap of a session: min, mean, max and last value of 1-8 channels (e.g. coolant temperature against lap time)                                                                                                                                                                                                                                 | `session_id`, `channels`                                                               |
 
 Throttle and brake are reported only from measured channels (OBD, CAN). `ThrottleEstimate` and `BrakeEstimate` are calculated from acceleration and are labelled as estimates; braking points come from longitudinal deceleration.
+
+**Throttle scale.** `ThrottleCalibrated` is the throttle as 0 (closed) to 100 % (fully open) of the session's own range. The raw channels it is computed from, `Throttle` (the throttle plate) or `AcceleratorPedal`, stay available as recorded; they usually rest above 0 % and end below 100 %, differently in every car. `get_lap_telemetry` and `get_lap_stats` add `scaled` (`from`, `closed`, `full`): the raw channel and its values at 0 and 100 %. When the throttle was never clearly fully open in a session (or hardly recorded at all), its 100 % is unknown: `ThrottleCalibrated` is absent, and `compare_laps` leaves out full-throttle points and the full-throttle and coasting shares.
+
+**GPS rate.** `gps_rate_hz` (sessions) and `gps_quality.rate_hz` (laps) give the fixes per second of the GPS the laps were timed on. The quality grade does not include it: a phone's own GPS at 1 Hz can be graded `good`. Below 5 Hz lap, sector and zone times hold, but braking points, minimum speeds and the g calculated from that GPS do not; `compare_laps` leaves them out of its zones.
 
 ### Tracks and leaderboards
 
@@ -97,13 +101,14 @@ Throttle and brake are reported only from measured channels (OBD, CAN). `Throttl
 
 ## Troubleshooting
 
-| Symptom                       | Cause and fix                                                                                                                    |
-| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| The app asks to sign in again | The connection was revoked (disconnect, password change) or unused for 90 days. Reconnect.                                       |
-| No sessions                   | The account has none yet. Record with the Vetkuro app (iOS, Android) or import RaceChrono, AiM or VBOX files at app.vetkuro.com. |
-| A friend's session is missing | They need to share it with you by name in the Vetkuro app.                                                                       |
-| No throttle data              | The session has no measured throttle; it comes from an OBD-II adapter or CAN.                                                    |
-| `429 Too Many Requests`       | More than 60 requests in a minute; the client retries after `Retry-After`.                                                       |
+| Symptom                               | Cause and fix                                                                                                                                           |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The app asks to sign in again         | The connection was revoked (disconnect, password change) or unused for 90 days. Reconnect.                                                              |
+| No sessions                           | The account has none yet. Record with the Vetkuro app (iOS, Android) or import RaceChrono, AiM or VBOX files at app.vetkuro.com.                        |
+| A friend's session is missing         | They need to share it with you by name in the Vetkuro app.                                                                                              |
+| No throttle data                      | The session has no measured throttle; it comes from an OBD-II adapter or CAN.                                                                           |
+| Throttle without `ThrottleCalibrated` | The throttle was never clearly fully open in the session, or hardly recorded, so its 0-100 % scale is unknown. Raw values compare only with each other. |
+| `429 Too Many Requests`               | More than 60 requests in a minute; the client retries after `Retry-After`.                                                                              |
 
 ## Support
 
