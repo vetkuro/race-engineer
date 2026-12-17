@@ -25,19 +25,7 @@ Formats change between app versions and export settings. Always print the first 
 5. **Zones.** Find corners from the reference lap's speed minima (smooth over ~30 m, keep dips of at least ~5 km/h), cut zones halfway between corners, and place them on every lap at the same fraction of its length.
 6. **Quantities.** Delta = time(lap) − time(reference) on the grid; per zone: time, gap, entry/min/exit speed, braking start from longitudinal acceleration (or from the speed trace's slope if no accelerometer: deceleration = −dv/dt), pedal points only from a measured throttle (`analysis-method.md`).
 
-A minimal starting point in Python (adapt the column names to the file):
-
-```python
-import pandas as pd, numpy as np
-
-df = pd.read_csv(path, skiprows=header_rows)           # find header_rows by inspecting the file
-df = df.rename(columns={"Speed (m/s)": "speed", "Distance (m)": "dist", "Lap #": "lap", "Time (s)": "t"})
-lap = df[df.lap == 5].dropna(subset=["speed", "dist", "t"])
-lap["d"] = lap.dist - lap.dist.iloc[0]
-grid = np.arange(0, lap.d.iloc[-1], 2.0)               # 2 m grid
-speed = np.interp(grid, lap.d, lap.speed)
-time = np.interp(grid, lap.d, lap.t - lap.t.iloc[0])
-```
+A minimal start, in a dataframe library: inspect the file first to find how many header rows to skip, rename the columns to short names (speed, distance, lap, time), take one lap and drop its rows without speed, distance or time, measure distance from the lap's first sample, then interpolate speed and time onto a 2 m grid of that distance. Adapt the column names to the file.
 
 ## GPS and data quality from files
 

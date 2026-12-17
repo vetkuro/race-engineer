@@ -168,6 +168,10 @@ const policy = [
     'a settings or manifest file name',
   ],
   [/\b(SessionStart|UserPromptSubmit|PreToolUse|PostToolUse|allowedTools)\b/, 'a hook or option name'],
+  // Once the plugin is live, an update that changes its text is held for a person when the plugin has a
+  // code block, or when its text names the files and fields where web addresses may stay.
+  [/^\s*(```|~~~)/m, 'a code block'],
+  [/\b(README|LICENSE|CHANGELOG|homepage)\b/, 'a name of a file or field that holds web addresses'],
 ];
 const scanText = (rel, text) => {
   for (const [re, what] of policy) {

@@ -2,6 +2,13 @@
 
 All notable changes to this project. Versions follow [Semantic Versioning](https://semver.org); the version is the same in every manifest and skill (`node scripts/set-version.mjs X.Y.Z`).
 
+## 0.8.3
+
+- The Claude directory held 0.8.2 with "Text changed in a plugin with commands": once a plugin is live, an update that changes its text needs a person when the plugin has a code block, or when its text names the files and fields where web addresses may stay. So:
+  - `references/source-files.md`: the Python example became a short description of the same steps.
+  - `race-engineer`: without the connector, it points to Vetkuro's help pages instead of the plugin's README.
+- `scripts/check.mjs` refuses code blocks and the names README, LICENSE, CHANGELOG and homepage in the plugin's text.
+
 ## 0.8.2
 
 - `race-engineer` reads the throttle from the connector's `ThrottleCalibrated` (0 = closed, 100 = fully open) instead of treating the session's highest reading as full throttle, which made half throttle look like full when the driver never pressed it to the floor. When a session has no calibrated throttle, it compares raw values only with each other and says so.

@@ -11,7 +11,7 @@ description: >
   biggest time losses, explains them from the traces, adapts to the driver's level and gives 1-3 concrete,
   testable things to try next session, with car setup and health as a secondary layer.
 metadata:
-  version: "0.8.2"
+  version: "0.8.3"
   author: "Vetkuro"
 ---
 
@@ -35,7 +35,7 @@ Priorities, in order: (1) driver technique, which is where most time is for most
 ## Pick the data source first
 
 - **Vetkuro connector available** (tools such as `list_sessions`, `compare_laps`, `get_lap_telemetry`): read `references/source-vetkuro.md`.
-- **The driver uses Vetkuro but its tools are not available here**: if the `vetkuro-setup` skill is available, call the Skill tool with it to help them connect, then continue. Otherwise say the Vetkuro connector isn't connected in this app and point them to the plugin's README, then work with files or lap times meanwhile.
+- **The driver uses Vetkuro but its tools are not available here**: if the `vetkuro-setup` skill is available, call the Skill tool with it to help them connect, then continue. Otherwise say the Vetkuro connector isn't connected in this app and point them to Vetkuro's help pages, then work with files or lap times meanwhile.
 - **Files** (CSV, VBO or similar exports from RaceChrono, AiM, MoTeC, VBOX, other apps; spreadsheets of lap times): read `references/source-files.md` and analyse them with code.
 - **Only lap times, screenshots or a description**: `references/source-files.md` → Without telemetry; be clear about what can and cannot be concluded.
 
