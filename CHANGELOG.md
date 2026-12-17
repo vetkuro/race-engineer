@@ -2,6 +2,11 @@
 
 All notable changes to this project. Versions follow [Semantic Versioning](https://semver.org); the version is the same in every manifest and skill (`node scripts/set-version.mjs X.Y.Z`).
 
+## 0.8.4
+
+- The Claude directory held 0.8.3 with "Names a new web address": an update may not add an address the live version doesn't have, and the check read `sources.throttle` in `references/source-vetkuro.md` as one. It and `driver.unit_system` are written as "the `throttle` field of `sources`" and "`unit_system` in `driver`".
+- `scripts/check.mjs` refuses dotted names in the plugin's text (file names ending in .md aside).
+
 ## 0.8.3
 
 - The Claude directory held 0.8.2 with "Text changed in a plugin with commands": once a plugin is live, an update that changes its text needs a person when the plugin has a code block, or when its text names the files and fields where web addresses may stay. So:
