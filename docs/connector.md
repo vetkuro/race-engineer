@@ -71,7 +71,7 @@ Throttle and brake are reported only from measured channels (OBD, CAN). `Throttl
 
 **Throttle scale.** `ThrottleCalibrated` is the throttle as 0 (closed) to 100 % (fully open) of the session's own range. The raw channels it is computed from, `Throttle` (the throttle plate) or `AcceleratorPedal`, stay available as recorded; they usually rest above 0 % and end below 100 %, differently in every car. `get_lap_telemetry` and `get_lap_stats` add `scaled` (`from`, `closed`, `full`): the raw channel and its values at 0 and 100 %. When the throttle was never clearly fully open in a session (or hardly recorded at all), its 100 % is unknown: `ThrottleCalibrated` is absent, and `compare_laps` leaves out full-throttle points and the full-throttle and coasting shares.
 
-**GPS rate.** `gps_rate_hz` (sessions) and `gps_quality.rate_hz` (laps) give the fixes per second of the GPS the laps were timed on. The quality grade does not include it: a phone's own GPS at 1 Hz can be graded `good`. Below 5 Hz lap, sector and zone times hold, but braking points, minimum speeds and the g calculated from that GPS do not; `compare_laps` leaves them out of its zones.
+**GPS rate.** `gps_rate_hz` (sessions) and `gps_quality.rate_hz` (laps) give the fixes per second of the GPS the laps were timed on. The quality grade does not include it: a phone's own GPS at 1 Hz can be graded `good`. Below 5 Hz lap, sector and zone times hold, but braking points, minimum speeds, the g calculated from that GPS and the split of a zone's gap at the apex do not; `compare_laps` leaves them out of its zones. When the reference lap is below 5 Hz, no lap has the split, because the place to split at is the reference's.
 
 ### Tracks and leaderboards
 
