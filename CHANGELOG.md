@@ -2,6 +2,10 @@
 
 All notable changes to this project. Versions follow [Semantic Versioning](https://semver.org); the version is the same in every manifest and skill (`node scripts/set-version.mjs X.Y.Z`).
 
+## 0.8.7
+
+- `race-engineer` no longer reads a small gap before or after the apex as a finding: under about 0.1 s between laps of one session, or 0.15 s between sessions, it is within the error of the split itself. A bigger one has to show in the speeds or the braking start too.
+
 ## 0.8.6
 
 - `race-engineer` no longer says whether time went before or after the apex when a lap or the reference lap has GPS below 5 Hz. The connector leaves `to_apex_ms` and `delta_to_apex_ms` out there: with a phone at 1 Hz the split was up to 0.5 s off.

@@ -53,6 +53,15 @@ All three run in CI (`.github/workflows/check.yml`), with a test build of the re
 
 There is no `package.json` and no test suite: `scripts/check.mjs` (no dependencies) is the test. `sh scripts/build.sh` builds the release files into `dist/` locally; `node scripts/build-chatgpt.mjs out.zip` builds the ChatGPT/Codex package alone. Prettier skips `plugin/skills/**/*.md` (`.prettierignore`), so format those by hand.
 
+## Before every pull request
+
+Two reviews of the whole diff, before you push the branch or open the pull request, and again before you push a later change to it:
+
+1. **Self-review.** Read the diff together with the text around it, and check every fact against its source. Fix what you find.
+2. **Codex review** of the result. Check each finding before you act on it, then fix the real ones.
+
+One after the other, never in parallel: the second review must see the fixes from the first. If a review changes the text, run the checks above again. Say in the pull request what each review found.
+
 ## Things that change together
 
 `scripts/check.mjs` fails when these drift apart:
