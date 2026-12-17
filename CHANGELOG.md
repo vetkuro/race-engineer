@@ -2,6 +2,11 @@
 
 All notable changes to this project. Versions follow [Semantic Versioning](https://semver.org); the version is the same in every manifest and skill (`node scripts/set-version.mjs X.Y.Z`).
 
+## 0.8.6
+
+- `race-engineer` no longer says whether time went before or after the apex when a lap or the reference lap has GPS below 5 Hz. The connector leaves `to_apex_ms` and `delta_to_apex_ms` out there: with a phone at 1 Hz the split was up to 0.5 s off.
+- `docs/connector.md` says the same.
+
 ## 0.8.5
 
 - The Claude directory held 0.8.4 with "Names a new web address" again. The one left: 0.8.2 added `analysis-method.md` to `references/data-quality.md`, which named no file before; `.md` is a country domain, so the check reads a file name as an address. It now says "Pedal events in the analysis method reference".
