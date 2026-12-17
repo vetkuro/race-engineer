@@ -46,14 +46,16 @@ Pick one route per app; installing two gives you every skill twice. See [Updates
 claude plugin install vetkuro-race-engineer --marketplace vetkuro/race-engineer
 ```
 
-Adds both skills and the Vetkuro connector; sign in to Vetkuro when asked (`/mcp`). Turn on auto-update for the `vetkuro` marketplace in `/plugin` → Marketplaces (it's off for marketplaces outside the official ones).
+Adds the `race-engineer` skill and the Vetkuro connector; sign in to Vetkuro when asked (`/mcp`). Turn on auto-update for the `vetkuro` marketplace in `/plugin` → Marketplaces (it's off for marketplaces outside the official ones).
 
 </details>
 
 <details>
 <summary><strong>Claude apps</strong> (claude.ai, desktop, mobile)</summary>
 
-A listing in the Claude directory is on its way; once it's live, add the plugin from there and it updates itself. Until then, download `vetkuro-race-engineer-X.Y.Z.plugin` from [Releases](https://github.com/vetkuro/race-engineer/releases) and add it in Claude (claude.ai/customize/plugins). It installs both skills and the Vetkuro connector; Claude asks you to sign in to Vetkuro the first time it needs your data. An uploaded file doesn't update: upload the new release to update.
+Open [Vetkuro Race Engineer in the Claude directory](https://claude.ai/customize/plugins/id/f7a926d8-ebff-4853-9ada-43b547a7900b%40anthropic-plugin-directory?via=directory) and click **Add**. It installs the `race-engineer` skill and the Vetkuro connector; Claude asks you to sign in to Vetkuro the first time it needs your data.
+
+Only want the connector? Add [Vetkuro from the Claude directory](https://claude.ai/directory/vetkuro).
 
 </details>
 
@@ -121,7 +123,7 @@ Every release raises one version number in all manifests ([CHANGELOG](CHANGELOG.
 
 | Route                                        | Updates                                                                                                                                      |
 | -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Claude directory (Claude apps, Claude Code)  | Automatically, once the listing is live                                                                                                      |
+| Claude directory (Claude apps, Claude Code)  | Automatically, once the directory has published the new version                                                                              |
 | Claude Code, `vetkuro` marketplace           | Automatically after you turn on auto-update for the marketplace in `/plugin`; otherwise `claude plugin update vetkuro-race-engineer@vetkuro` |
 | `.plugin` file or skill ZIP uploaded by hand | No: upload the new release                                                                                                                   |
 | Codex                                        | Automatically at startup                                                                                                                     |
@@ -139,15 +141,16 @@ The connector is optional: without it the skill works on files you attach and on
 - **Server:** `https://mcp.vetkuro.com/mcp` (Streamable HTTP)
 - **Sign-in:** OAuth with your Vetkuro account, read-only. No API key.
 
-| App or agent                | How                                                                                             |
-| --------------------------- | ----------------------------------------------------------------------------------------------- |
-| Claude, ChatGPT, Gemini app | Add a custom connector (app) with the server URL in the app's settings, then sign in to Vetkuro |
-| Claude Code                 | `claude mcp add --transport http vetkuro https://mcp.vetkuro.com/mcp`, then `/mcp`              |
-| Codex                       | `codex mcp add vetkuro --url https://mcp.vetkuro.com/mcp`, then `codex mcp login vetkuro`       |
-| Gemini CLI                  | `gemini mcp add --transport http vetkuro https://mcp.vetkuro.com/mcp`, then `/mcp auth vetkuro` |
-| Cursor, VS Code, others     | Add a remote HTTP MCP server with the server URL                                                |
+| App or agent            | How                                                                                                   |
+| ----------------------- | ----------------------------------------------------------------------------------------------------- |
+| Claude                  | Add [Vetkuro from the Claude directory](https://claude.ai/directory/vetkuro), then sign in to Vetkuro |
+| ChatGPT, Gemini app     | Add a custom connector (app) with the server URL in the app's settings, then sign in to Vetkuro       |
+| Claude Code             | `claude mcp add --transport http vetkuro https://mcp.vetkuro.com/mcp`, then `/mcp`                    |
+| Codex                   | `codex mcp add vetkuro --url https://mcp.vetkuro.com/mcp`, then `codex mcp login vetkuro`             |
+| Gemini CLI              | `gemini mcp add --transport http vetkuro https://mcp.vetkuro.com/mcp`, then `/mcp auth vetkuro`       |
+| Cursor, VS Code, others | Add a remote HTTP MCP server with the server URL                                                      |
 
-Full documentation: [docs.vetkuro.com/mcp](https://docs.vetkuro.com/mcp) (connecting each assistant, tools, security and data access, troubleshooting).
+Full documentation: [vetkuro.com/docs/mcp](https://vetkuro.com/docs/mcp) (connecting each assistant, tools, security and data access, troubleshooting).
 
 Installed as a plugin or extension, the connector is already declared; you only sign in. The `vetkuro-setup` skill walks you through it in ChatGPT, Codex, Gemini CLI and with `npx skills` (in Claude, the plugin's connector asks you to sign in): ask "connect my Vetkuro account".
 

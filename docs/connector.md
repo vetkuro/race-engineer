@@ -1,6 +1,6 @@
 # Vetkuro connector (MCP server)
 
-> The published documentation is at [docs.vetkuro.com/mcp](https://docs.vetkuro.com/mcp). This file is the technical summary kept next to the plugin.
+> The published documentation is at [vetkuro.com/docs/mcp](https://vetkuro.com/docs/mcp). This file is the technical summary kept next to the plugin.
 
 The Vetkuro connector lets an AI app or agent read a driver's track-day data from [Vetkuro](https://vetkuro.com): sessions, laps, telemetry, tracks and leaderboards. It is a remote [Model Context Protocol](https://modelcontextprotocol.io) server. It only reads; nothing can be changed through it.
 
@@ -17,15 +17,15 @@ The Vetkuro connector lets an AI app or agent read a driver's track-day data fro
 
 The connector works in any MCP client that supports remote servers with OAuth.
 
-| Client                              | How                                                                                             |
-| ----------------------------------- | ----------------------------------------------------------------------------------------------- |
-| Claude (claude.ai, desktop, mobile) | Add Vetkuro from the directory, or add a custom connector with the server URL                   |
-| ChatGPT                             | Add a custom app/connector with the server URL (may need developer mode, depending on the plan) |
-| Gemini app                          | Add a custom connected app with the server URL at gemini.google.com (English only for now)      |
-| Claude Code                         | `claude mcp add --transport http vetkuro https://mcp.vetkuro.com/mcp`, then `/mcp`              |
-| Codex                               | `codex mcp add vetkuro --url https://mcp.vetkuro.com/mcp`, then `codex mcp login vetkuro`       |
-| Gemini CLI                          | `gemini mcp add --transport http vetkuro https://mcp.vetkuro.com/mcp`, then `/mcp auth vetkuro` |
-| Cursor, VS Code, others             | Add a remote HTTP MCP server with the server URL                                                |
+| Client                              | How                                                                                                                         |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Claude (claude.ai, desktop, mobile) | Add [Vetkuro from the Claude directory](https://claude.ai/directory/vetkuro), or add a custom connector with the server URL |
+| ChatGPT                             | Add a custom app/connector with the server URL (may need developer mode, depending on the plan)                             |
+| Gemini app                          | Add a custom connected app with the server URL at gemini.google.com (English only for now)                                  |
+| Claude Code                         | `claude mcp add --transport http vetkuro https://mcp.vetkuro.com/mcp`, then `/mcp`                                          |
+| Codex                               | `codex mcp add vetkuro --url https://mcp.vetkuro.com/mcp`, then `codex mcp login vetkuro`                                   |
+| Gemini CLI                          | `gemini mcp add --transport http vetkuro https://mcp.vetkuro.com/mcp`, then `/mcp auth vetkuro`                             |
+| Cursor, VS Code, others             | Add a remote HTTP MCP server with the server URL                                                                            |
 
 On first use the client opens the Vetkuro sign-in; the driver signs in and approves read access. For coaching on top of the data, install the [Vetkuro Race Engineer](../README.md) plugin, which also declares the connector.
 
