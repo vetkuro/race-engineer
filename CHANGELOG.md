@@ -2,6 +2,10 @@
 
 All notable changes to this project. Versions follow [Semantic Versioning](https://semver.org); the version is the same in every manifest and skill (`node scripts/set-version.mjs X.Y.Z`).
 
+## 0.8.5
+
+- The Claude directory held 0.8.4 with "Names a new web address" again. The one left: 0.8.2 added `analysis-method.md` to `references/data-quality.md`, which named no file before; `.md` is a country domain, so the check reads a file name as an address. It now says "Pedal events in the analysis method reference".
+
 ## 0.8.4
 
 - The Claude directory held 0.8.3 with "Names a new web address": an update may not add an address the live version doesn't have, and the check read `sources.throttle` in `references/source-vetkuro.md` as one. It and `driver.unit_system` are written as "the `throttle` field of `sources`" and "`unit_system` in `driver`".
