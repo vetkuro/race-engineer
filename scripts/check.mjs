@@ -171,6 +171,8 @@ const policy = [
   // Once the plugin is live, an update that changes its text is held for a person when the plugin has a
   // code block, or when its text names the files and fields where web addresses may stay.
   [/^\s*(```|~~~)/m, 'a code block'],
+  // A dotted name (sources.throttle, driver.unit_system) reads as a web address; a new one holds the update.
+  [/\b(?!e\.g\b|i\.e\b|o\.o\b)[A-Za-z_][\w-]*\.(?!md\b)[A-Za-z_][\w-]*\b/, 'a dotted name that reads as a web address'],
   [/\b(README|LICENSE|CHANGELOG|homepage)\b/, 'a name of a file or field that holds web addresses'],
 ];
 const scanText = (rel, text) => {

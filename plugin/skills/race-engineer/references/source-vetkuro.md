@@ -54,7 +54,7 @@ What the grade does not say: the tier describes the trace on the map. Two facts 
 ## Reading `compare_laps`
 
 - First lap = reference; `delta_ms` per zone (+ = slower); `delta_to_apex_ms` = the part before the slowest point (braking and entry), the rest is exit.
-- Read `sources` and `warnings`. Throttle and brake come only from measured channels at 5 Hz or more; `sources.throttle` names `ThrottleCalibrated` and the raw channel behind it. Without a usable throttle (too slow, or never clearly fully open) `full_throttle_at_m`, `full_throttle_pct` and `coasting_pct` are left out and a warning says so: don't rebuild them from the raw throttle or from `ThrottleEstimate`. Full throttle here means 90 % or more. Without a brake channel, braking starts where `LongitudinalG` passes 0.3 g of deceleration.
+- Read `sources` and `warnings`. Throttle and brake come only from measured channels at 5 Hz or more; the `throttle` field of `sources` names `ThrottleCalibrated` and the raw channel behind it. Without a usable throttle (too slow, or never clearly fully open) `full_throttle_at_m`, `full_throttle_pct` and `coasting_pct` are left out and a warning says so: don't rebuild them from the raw throttle or from `ThrottleEstimate`. Full throttle here means 90 % or more. Without a brake channel, braking starts where `LongitudinalG` passes 0.3 g of deceleration.
 - Because a zone runs to the next approach, `delta_ms` minus `delta_to_apex_ms` is the exit *and* the following straight: a big exit loss in a zone with a long straight (e.g. 700 m) is the classic "slow exit before a straight". `max_kmh` is the speed at the end of that straight.
 - Usable without pedal data: zone times and gaps and, with the GPS at 5 Hz or more, entry/min/max/exit speeds, `min_at_m`, braking start, peak braking and lateral g, within the GPS grade and its warnings (`speed_steps`, see GPS quality above).
 - Zone `start_m` can differ by 10-20 m between sessions recorded with different devices; zone-relative positions absorb most of it, but braking-point differences under ~10 m across devices are noise unless the traces agree.
@@ -62,7 +62,7 @@ What the grade does not say: the tier describes the trace on the map. Two facts 
 ## Reading `get_lap_telemetry`
 
 - Each series reports its real `rate_hz`; a slow OBD channel cannot show lifts or blips.
-- GPS Speed is in m/s (× 3.6 = km/h). Answer in `driver.unit_system`.
+- GPS Speed is in m/s (× 3.6 = km/h). Answer in `unit_system` in `driver`.
 - At most 12,000 numbers per answer: start with the whole lap at the default grid, then zoom into zones (`step_m` 1-2, or `raw` for a short stretch). A `step_m` point is the mean of the samples between points: good against noise, hides lock-ups and snaps.
 
 ## Analyzer links
